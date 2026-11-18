@@ -11,7 +11,7 @@ class VaderSentimentEngine:
         try:
             nltk.data.find("sentiment/vader_lexicon.zip")
         except LookupError:
-            nltk.download("vader_lexicon", quiet=True)
+            raise RuntimeError("VADER data is missing. Run: python -m nltk.downloader vader_lexicon") from None
 
     def analyze(self, text: str) -> Tuple[Dict[str, float], str, str]:
         """

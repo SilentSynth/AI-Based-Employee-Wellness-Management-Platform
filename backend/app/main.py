@@ -6,10 +6,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.core.config import settings
-from app.core.database import engine, Base
+from app.core.database import engine, init_db
 from app.api.routes_auth import router as auth_router
 from app.api.routes_checkin import router as checkin_router
 from app.api.routes_analytics import router as analytics_router
+from app.api.routes_insights import router as insights_router
+from app.api.routes_emotions import router as emotions_router
 from app.nlp.vader_engine import vader_engine
 
 # Configure console logging
@@ -24,13 +26,12 @@ async def lifespan(app: FastAPI):
     """Run startup and shutdown tasks."""
     # Ensure VADER lexicon is present
     vader_engine._ensure_vader_lexicon()
-    # Initialize database tables
+    # Initialize database — create tables & verify connection
     try:
-        async with engine.begin() as conn:
-            await conn.run_sync(Base.metadata.create_all)
-        logger.info("Database schema verified / initialized.")
+        await init_db()
     except Exception as e:
-        logger.error(f"Database connection/initialization error: {e}")
+        logger.critical("🚨  Could not connect to PostgreSQL — %s", e)
+        raise
     yield
     await engine.dispose()
 
@@ -54,18 +55,20 @@ app.add_middleware(
 app.include_router(auth_router, prefix=settings.API_V1_STR)          # /api/v1/auth
 app.include_router(checkin_router, prefix=settings.API_V1_STR)      # /api/v1/checkin
 app.include_router(analytics_router, prefix=settings.API_V1_STR)    # /api/v1/analytics
+app.include_router(insights_router, prefix=settings.API_V1_STR)     # /api/v1/insights
+app.include_router(emotions_router, prefix=settings.API_V1_STR)
 
 # Global exception handlers
 @app.exception_handler(Exception)
 async def unhandled_exception_handler(request: Request, exc: Exception):
     """Return JSON for unexpected errors while preserving CORS headers."""
     logger.exception("Unhandled exception: %s", exc)
-    return JSONResponse(status_code=500, content={"detail": str(exc)})
+    return JSONResponse(status_code=500, content={"detail": "Unexpected server error. Please retry."})
 
 @app.exception_handler(HTTPException)
 async def http_exception_handler(request: Request, exc: HTTPException):
     """Return JSON for FastAPI HTTPExceptions."""
-    return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+    return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail}, headers=exc.headers)
 
 # Health endpoints
 @app.get("/", response_model=dict)

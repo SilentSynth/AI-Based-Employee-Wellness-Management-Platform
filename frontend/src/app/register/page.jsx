@@ -24,6 +24,9 @@ export default function RegisterPage() {
       const data = await authApi.register(email, password, role);
       setAuthToken(data.access_token);
       setCurrentUser(data.user);
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new Event("auth-changed"));
+      }
       router.push("/dashboard");
     } catch (err) {
       setError(err.message || "Failed to register account.");
@@ -40,7 +43,7 @@ export default function RegisterPage() {
           width: "100%",
           maxWidth: "480px",
           padding: "2.8rem 2.2rem",
-          background: "rgba(15, 23, 42, 0.75)"
+          background: "var(--bg-card)"
         }}>
           <div style={{ textAlign: "center", marginBottom: "2rem" }}>
             <div style={{
@@ -48,7 +51,7 @@ export default function RegisterPage() {
               height: "48px",
               borderRadius: "14px",
               background: "rgba(16, 185, 129, 0.15)",
-              color: "#34d399",
+              color: "var(--positive)",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
@@ -73,7 +76,7 @@ export default function RegisterPage() {
               borderRadius: "var(--radius-md)",
               background: "rgba(244, 63, 94, 0.1)",
               border: "1px solid rgba(244, 63, 94, 0.3)",
-              color: "#fb7185",
+              color: "var(--negative)",
               fontSize: "0.88rem",
               marginBottom: "1.5rem"
             }}>
@@ -104,14 +107,15 @@ export default function RegisterPage() {
 
             <div>
               <label htmlFor="reg-password" style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, color: "var(--text-muted)", marginBottom: "6px" }}>
-                Password (minimum 6 characters)
+                Password (8–72 characters)
               </label>
               <div style={{ position: "relative" }}>
                 <input
                   id="reg-password"
                   type="password"
                   required
-                  minLength={6}
+                  minLength={8}
+                  maxLength={72}
                   placeholder="••••••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -156,7 +160,7 @@ export default function RegisterPage() {
 
           <div style={{ marginTop: "2rem", textAlign: "center", fontSize: "0.88rem", color: "var(--text-muted)" }}>
             Already have an account?{" "}
-            <Link href="/login" id="link-to-login" style={{ color: "#34d399", fontWeight: 600 }}>
+            <Link href="/login" id="link-to-login" style={{ color: "var(--positive)", fontWeight: 600 }}>
               Sign In
             </Link>
           </div>

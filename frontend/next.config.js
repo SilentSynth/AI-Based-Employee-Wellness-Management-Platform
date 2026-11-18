@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   productionBrowserSourceMaps: false,
   webpack: (config, { isServer }) => {
     // Ignore missing source map warnings (e.g., mappings.wasm) in development

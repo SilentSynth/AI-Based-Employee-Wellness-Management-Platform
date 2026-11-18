@@ -36,7 +36,7 @@ export default function LandingPage() {
               marginBottom: "1.8rem" 
             }}>
               <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#6366f1" }} className="pulse-glow" />
-              <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "#a5b4fc", textTransform: "uppercase", letterSpacing: "0.08em" }}>
+              <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--primary)", textTransform: "uppercase", letterSpacing: "0.08em" }}>
                 A GENTLER WAY TO CHECK IN
               </span>
             </div>
@@ -49,7 +49,7 @@ export default function LandingPage() {
               letterSpacing: "-0.035em",
               maxWidth: "880px",
               margin: "0 auto 1.5rem",
-              background: "linear-gradient(135deg, #ffffff 0%, #f1f5f9 45%, #94a3b8 100%)",
+              background: "var(--hero-text-gradient)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent"
             }}>
@@ -123,7 +123,7 @@ export default function LandingPage() {
           {/* Section: Features */}
           <section id="features" style={{ padding: "2rem 0 5rem" }}>
             <div style={{ textAlign: "center", marginBottom: "3rem" }}>
-              <div style={{ fontSize: "0.82rem", fontWeight: 700, color: "#818cf8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.5rem" }}>
+              <div style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--primary)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.5rem" }}>
                 Designed For People
               </div>
               <h2 style={{ fontSize: "2.1rem", fontWeight: 800, marginBottom: "0.8rem", letterSpacing: "-0.02em" }}>
@@ -159,7 +159,7 @@ export default function LandingPage() {
                 <p style={{ color: "var(--text-muted)", fontSize: "0.94rem", lineHeight: 1.65, marginBottom: "1.2rem" }}>
                   Share quick daily thoughts via direct text or upload notes from documents seamlessly. No tedious surveys or rigid multiple-choice forms.
                 </p>
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "0.85rem", color: "#a5b4fc", fontWeight: 600 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "0.85rem", color: "var(--primary)", fontWeight: 600 }}>
                   <CheckCircle2 size={16} color="#818cf8" /> Freeform expression anytime
                 </div>
               </div>
@@ -184,7 +184,7 @@ export default function LandingPage() {
                 <p style={{ color: "var(--text-muted)", fontSize: "0.94rem", lineHeight: 1.65, marginBottom: "1.2rem" }}>
                   Automatically understand emotional tone, energy levels, and mood shifts in real time. Gain instant perspective on how you are really feeling.
                 </p>
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "0.85rem", color: "#67e8f9", fontWeight: 600 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "0.85rem", color: "var(--neutral)", fontWeight: 600 }}>
                   <CheckCircle2 size={16} color="#06b6d4" /> Calm, objective feedback
                 </div>
               </div>
@@ -207,9 +207,9 @@ export default function LandingPage() {
                   Private & Secure Analytics
                 </h3>
                 <p style={{ color: "var(--text-muted)", fontSize: "0.94rem", lineHeight: 1.65, marginBottom: "1.2rem" }}>
-                  Track wellness trends over time with end-to-end privacy and enterprise-grade data security. Built around employee trust from day one.
+                  Review your own text sentiment history. Analyses can be uncertain and do not assess mental health.
                 </p>
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "0.85rem", color: "#6ee7b7", fontWeight: 600 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "0.85rem", color: "var(--positive)", fontWeight: 600 }}>
                   <CheckCircle2 size={16} color="#10b981" /> Confidential longitudinal trends
                 </div>
               </div>
@@ -219,7 +219,7 @@ export default function LandingPage() {
           {/* Section: How it Works */}
           <section id="how-it-works" style={{ padding: "3rem 0 5rem" }}>
             <div style={{ textAlign: "center", marginBottom: "3.5rem" }}>
-              <div style={{ fontSize: "0.82rem", fontWeight: 700, color: "#34d399", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.5rem" }}>
+              <div style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--positive)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.5rem" }}>
                 Simple Workflow
               </div>
               <h2 style={{ fontSize: "2.1rem", fontWeight: 800, marginBottom: "0.8rem", letterSpacing: "-0.02em" }}>
@@ -265,36 +265,36 @@ export default function LandingPage() {
           <section id="privacy" className="glass-panel" style={{
             padding: "3.5rem 2.5rem",
             marginBottom: "4.5rem",
-            background: "linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(17, 24, 39, 0.9) 100%)",
+            background: "var(--bg-card)",
             border: "1px solid rgba(99, 102, 241, 0.25)"
           }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "2.5rem", alignItems: "center" }}>
               <div>
                 <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "4px 12px", borderRadius: "9999px", background: "rgba(16, 185, 129, 0.12)", border: "1px solid rgba(16, 185, 129, 0.3)", marginBottom: "1rem" }}>
                   <Lock size={14} color="#34d399" />
-                  <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "#34d399", textTransform: "uppercase" }}>Privacy First Promise</span>
+                  <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--positive)", textTransform: "uppercase" }}>Privacy First Promise</span>
                 </div>
                 <h3 style={{ fontSize: "1.9rem", fontWeight: 800, marginBottom: "1rem", letterSpacing: "-0.02em" }}>
                   Your well-being data belongs to you.
                 </h3>
                 <p style={{ color: "var(--text-muted)", fontSize: "0.96rem", lineHeight: 1.7, marginBottom: "1.5rem" }}>
-                  MoodMentor is designed to support individuals, not monitor them. Submissions are encrypted, reflections are private, and aggregated insights are used solely to foster organizational empathy and balanced workloads.
+                  You choose when to analyze text and whether to save an emotion analysis. Saved text is linked to your account and stored as database text, accessible to authorized database operators. You can opt out and delete saved analyses from your dashboard. This tool does not provide a diagnosis or emergency monitoring.
                 </p>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "0.9rem", color: "#e2e8f0" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "0.9rem", color: "var(--text-main)" }}>
                     <CheckCircle2 size={18} color="#34d399" /> Zero intrusive keystroke monitoring or surveillance
                   </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "0.9rem", color: "#e2e8f0" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "0.9rem", color: "var(--text-main)" }}>
                     <CheckCircle2 size={18} color="#34d399" /> Enterprise-grade cryptographic security
                   </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "0.9rem", color: "#e2e8f0" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "0.9rem", color: "var(--text-main)" }}>
                     <CheckCircle2 size={18} color="#34d399" /> Full personal control over historical check-in records
                   </div>
                 </div>
               </div>
 
               <div style={{
-                background: "rgba(8, 11, 17, 0.6)",
+                background: "var(--bg-card)",
                 padding: "2rem",
                 borderRadius: "var(--radius-lg)",
                 border: "1px solid var(--bg-card-border)"
@@ -319,7 +319,7 @@ export default function LandingPage() {
           <section className="glass-panel" style={{
             padding: "3.5rem 2rem",
             textAlign: "center",
-            background: "linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%)",
+            background: "var(--bg-card)",
             border: "1px solid rgba(99, 102, 241, 0.25)",
             marginBottom: "3rem"
           }}>

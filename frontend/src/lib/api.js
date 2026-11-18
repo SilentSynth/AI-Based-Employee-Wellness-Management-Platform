@@ -2,7 +2,11 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/a
 
 export function getAuthToken() {
   if (typeof window !== "undefined") {
-    return localStorage.getItem("wellness_token");
+    return (
+      localStorage.getItem("wellness_token") ||
+      localStorage.getItem("token") ||
+      localStorage.getItem("access_token")
+    );
   }
   return null;
 }
@@ -10,6 +14,7 @@ export function getAuthToken() {
 export function setAuthToken(token) {
   if (typeof window !== "undefined") {
     localStorage.setItem("wellness_token", token);
+    localStorage.setItem("token", token);
   }
 }
 
@@ -17,6 +22,20 @@ export function removeAuthToken() {
   if (typeof window !== "undefined") {
     localStorage.removeItem("wellness_token");
     localStorage.removeItem("wellness_user");
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+    localStorage.removeItem("access_token");
+
+    // Clear any potential session cookies
+    try {
+      document.cookie.split(";").forEach((cookie) => {
+        const eqPos = cookie.indexOf("=");
+        const name = eqPos > -1 ? cookie.substring(0, eqPos).trim() : cookie.trim();
+        document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
+      });
+    } catch (e) {
+      console.warn("Could not clear cookies:", e);
+    }
   }
 }
 
@@ -26,16 +45,18 @@ export const getCurrentUser = () => {
   }
 
   try {
-    const userStr = localStorage.getItem("user");
-    
+    const userStr =
+      localStorage.getItem("user") || localStorage.getItem("wellness_user");
+
     if (!userStr || userStr === "undefined" || userStr === "null") {
       return null;
     }
-    
+
     return JSON.parse(userStr);
   } catch (error) {
     console.error("Corrupted user data found. Clearing localStorage.", error);
     localStorage.removeItem("user");
+    localStorage.removeItem("wellness_user");
     return null;
   }
 };
@@ -43,6 +64,7 @@ export const getCurrentUser = () => {
 export function setCurrentUser(user) {
   if (typeof window !== "undefined") {
     localStorage.setItem("wellness_user", JSON.stringify(user));
+    localStorage.setItem("user", JSON.stringify(user));
   }
 }
 
@@ -69,7 +91,10 @@ export async function apiRequest(endpoint, options = {}) {
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(data.detail || "An error occurred with the request.");
+    const detail = Array.isArray(data.detail)
+      ? data.detail.map(item => `${item.loc?.slice(1).join(".") || "Input"}: ${item.msg}`).join("; ")
+      : data.detail;
+    throw new Error(detail || "An error occurred with the request.");
   }
 
   return data;
@@ -103,8 +128,42 @@ export const checkinApi = {
       body: formData,
     });
   },
+  deleteHistory: () => apiRequest("/checkin/history", { method: "DELETE" }),
 };
 
 export const analyticsApi = {
   getEmotionReport: () => apiRequest("/analytics/emotion-report"),
 };
+
+/**
+ * Download the insights export as an .xlsx file.
+ * Calls GET /api/v1/insights/export, receives the file blob,
+ * and triggers an automatic browser download as MoodMentor_Insights.xlsx.
+ */
+export async function downloadInsightsExport() {
+  const token = getAuthToken();
+  const headers = {};
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+
+  const response = await fetch(`${API_BASE_URL}/insights/export`, {
+    method: "GET",
+    headers,
+  });
+
+  if (!response.ok) {
+    const errData = await response.json().catch(() => ({}));
+    throw new Error(errData.detail || "Failed to download insights report.");
+  }
+
+  const blob = await response.blob();
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "MoodMentor_Insights.xlsx";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.URL.revokeObjectURL(url);
+}

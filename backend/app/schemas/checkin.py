@@ -3,7 +3,7 @@ from typing import Dict, Any, List, Optional
 from pydantic import BaseModel, Field
 
 class CheckInCreate(BaseModel):
-    text: str = Field(..., min_length=1, description="Direct text input for manual check-in")
+    text: str = Field(..., min_length=1, max_length=10000, description="Direct text input for manual check-in")
 
 class VaderScores(BaseModel):
     neg: float

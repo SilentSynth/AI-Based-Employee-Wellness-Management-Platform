@@ -1,0 +1,4 @@
+-r requirements.txt
+httpx>=0.28.0
+aiosqlite>=0.20.0
+scikit-learn>=1.6.1

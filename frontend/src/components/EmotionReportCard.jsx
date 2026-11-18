@@ -1,8 +1,8 @@
 "use client";
 
-import { Smile, Meh, Frown, Sparkles, Activity } from "lucide-react";
+import { Smile, Meh, Frown, Sparkles, Activity, Download } from "lucide-react";
 
-export default function EmotionReportCard({ report, loading }) {
+export default function EmotionReportCard({ report, loading, onDownload, downloading }) {
   if (loading) {
     return (
       <div className="glass-panel" style={{ padding: "2.5rem 2rem", textAlign: "center" }}>
@@ -47,28 +47,28 @@ export default function EmotionReportCard({ report, loading }) {
         return {
           icon: <Smile size={20} color="#34d399" />,
           color: "#34d399",
-          label: "Uplifted & Engaged",
+          label: "Positive text tone",
           badgeClass: "badge-positive",
           bgGlow: "rgba(16, 185, 129, 0.12)",
-          description: "Your recent reflections reflect high optimism, healthy momentum, and strong team satisfaction."
+          description: "VADER detects positive language in these reflections. This does not establish your well-being or workplace satisfaction."
         };
       case "Negative":
         return {
           icon: <Frown size={20} color="#fb7185" />,
           color: "#fb7185",
-          label: "Needs Support & Care",
+          label: "Negative text tone",
           badgeClass: "badge-negative",
           bgGlow: "rgba(244, 63, 94, 0.12)",
-          description: "Elevated indicators of stress, fatigue, or friction detected. Consider stepping back or seeking team support."
+          description: "VADER detects negative language in these reflections. It cannot determine the cause or assess your mental health."
         };
       default:
         return {
           icon: <Meh size={20} color="#38bdf8" />,
           color: "#38bdf8",
-          label: "Balanced & Calm",
+          label: "Neutral text tone",
           badgeClass: "badge-neutral",
           bgGlow: "rgba(56, 189, 248, 0.12)",
-          description: "Your reflections show a steady, objective, and grounded workplace experience."
+          description: "VADER detects little overall positive or negative language. Neutral text does not establish how you feel."
         };
     }
   };
@@ -100,28 +100,52 @@ export default function EmotionReportCard({ report, loading }) {
             </h2>
           </div>
           <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>
-            A clear summary of your emotional tone and workplace well-being
+            An experimental summary of text polarity; not a well-being assessment
           </p>
         </div>
 
-        {/* Overall Sentiment Badge */}
-        <div style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "10px",
-          background: meta.bgGlow,
-          padding: "8px 18px",
-          borderRadius: "9999px",
-          border: `1px solid ${meta.color}40`
-        }}>
-          {meta.icon}
-          <div>
-            <span style={{ fontSize: "0.72rem", color: "var(--text-muted)", display: "block", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-              Current Wellness State
-            </span>
-            <span style={{ fontWeight: 700, fontSize: "0.98rem", color: meta.color }}>
-              {meta.label}
-            </span>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+          {onDownload && (
+            <button
+              id="card-btn-download-insights"
+              type="button"
+              onClick={onDownload}
+              disabled={downloading}
+              className="btn-secondary"
+              style={{
+                padding: "8px 16px",
+                fontSize: "0.84rem",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px",
+                cursor: "pointer"
+              }}
+              title="Download Excel Insights report"
+            >
+              <Download size={15} />
+              <span>{downloading ? "Preparing..." : "Export Excel"}</span>
+            </button>
+          )}
+
+          {/* Overall Sentiment Badge */}
+          <div style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "10px",
+            background: meta.bgGlow,
+            padding: "8px 18px",
+            borderRadius: "9999px",
+            border: `1px solid ${meta.color}40`
+          }}>
+            {meta.icon}
+            <div>
+              <span style={{ fontSize: "0.72rem", color: "var(--text-muted)", display: "block", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                Overall text polarity
+              </span>
+              <span style={{ fontWeight: 700, fontSize: "0.98rem", color: meta.color }}>
+                {meta.label}
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -143,7 +167,7 @@ export default function EmotionReportCard({ report, loading }) {
         }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.8rem" }}>
             <span style={{ fontSize: "0.88rem", color: "var(--text-muted)", fontWeight: 600 }}>
-              Emotional Energy Index
+              VADER compound score
             </span>
             <span style={{
               fontFamily: "var(--font-mono)",
@@ -177,9 +201,9 @@ export default function EmotionReportCard({ report, loading }) {
           </div>
 
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", color: "var(--text-subtle)", fontWeight: 500 }}>
-            <span>Strained (-1.0)</span>
-            <span>Balanced (0.0)</span>
-            <span>Uplifted (+1.0)</span>
+            <span>Negative (-1.0)</span>
+            <span>Neutral (0.0)</span>
+            <span>Positive (+1.0)</span>
           </div>
 
           <p style={{ marginTop: "1.2rem", fontSize: "0.86rem", color: "var(--text-muted)", lineHeight: 1.6 }}>
@@ -201,7 +225,7 @@ export default function EmotionReportCard({ report, loading }) {
           {/* Positive Bar */}
           <div style={{ marginBottom: "1rem" }}>
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.82rem", marginBottom: "4px" }}>
-              <span style={{ color: "#34d399", fontWeight: 600 }}>Positive & Uplifting</span>
+              <span style={{ color: "#34d399", fontWeight: 600 }}>Positive language</span>
               <span style={{ fontFamily: "var(--font-mono)", color: "#34d399" }}>
                 {(average_scores.pos * 100).toFixed(0)}%
               </span>
@@ -214,7 +238,7 @@ export default function EmotionReportCard({ report, loading }) {
           {/* Neutral Bar */}
           <div style={{ marginBottom: "1rem" }}>
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.82rem", marginBottom: "4px" }}>
-              <span style={{ color: "#38bdf8", fontWeight: 600 }}>Calm & Objective</span>
+              <span style={{ color: "#38bdf8", fontWeight: 600 }}>Neutral language</span>
               <span style={{ fontFamily: "var(--font-mono)", color: "#38bdf8" }}>
                 {(average_scores.neu * 100).toFixed(0)}%
               </span>
@@ -227,7 +251,7 @@ export default function EmotionReportCard({ report, loading }) {
           {/* Negative Bar */}
           <div>
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.82rem", marginBottom: "4px" }}>
-              <span style={{ color: "#fb7185", fontWeight: 600 }}>Stress & Concern Indicators</span>
+              <span style={{ color: "#fb7185", fontWeight: 600 }}>Negative language</span>
               <span style={{ fontFamily: "var(--font-mono)", color: "#fb7185" }}>
                 {(average_scores.neg * 100).toFixed(0)}%
               </span>
@@ -251,7 +275,7 @@ export default function EmotionReportCard({ report, loading }) {
           <div style={{ fontSize: "1.3rem", fontWeight: 700, marginTop: "2px" }}>{total_submissions}</div>
         </div>
         <div style={{ background: "rgba(16, 185, 129, 0.05)", padding: "12px", borderRadius: "var(--radius-sm)", textAlign: "center", border: "1px solid rgba(16, 185, 129, 0.2)" }}>
-          <div style={{ fontSize: "0.75rem", color: "#34d399", textTransform: "uppercase" }}>Positive Days</div>
+          <div style={{ fontSize: "0.75rem", color: "#34d399", textTransform: "uppercase" }}>Positive Reflections</div>
           <div style={{ fontSize: "1.3rem", fontWeight: 700, color: "#34d399", marginTop: "2px" }}>{positive_count}</div>
         </div>
         <div style={{ background: "rgba(56, 189, 248, 0.05)", padding: "12px", borderRadius: "var(--radius-sm)", textAlign: "center", border: "1px solid rgba(56, 189, 248, 0.2)" }}>

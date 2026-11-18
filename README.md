@@ -27,6 +27,7 @@ python -m venv venv
 source venv/bin/activate
 
 pip install -r requirements.txt
+python -m nltk.downloader vader_lexicon
 ```
 
 #### Run Database Initializer & FastAPI Dev Server:
@@ -55,4 +56,9 @@ npm run dev
 
 ## 🔒 Confidentiality & Privacy
 
-MoodMentor is engineered to support individuals, not monitor them. Submissions are encrypted, personal reflections are private, and sentiment telemetry is anonymized and aggregated to foster healthy organizational support.
+Users initiate analysis directly; there is no consent checkbox. Saved reflections are linked to user accounts and stored as database text; application-level encryption and anonymization are not implemented. Users can opt out and delete their own histories. Emotion outputs are uncertain and are not a diagnosis or emergency monitoring service.
+
+
+## Milestone 2
+
+Multi-label transformer comparison, optional persistence and owner-scoped deletion are implemented. Training and benchmark evidence remain pending GPU runs. See [implementation and run instructions](docs/MILESTONE_2.md), [Colab notebook](notebooks/MoodMentor_Milestone_2_Colab.ipynb), and [mentor evidence template](docs/MILESTONE_2_REVIEW.md).

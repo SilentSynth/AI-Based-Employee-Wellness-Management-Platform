@@ -23,6 +23,9 @@ export default function LoginPage() {
       const data = await authApi.login(email, password);
       setAuthToken(data.access_token);
       setCurrentUser(data.user);
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new Event("auth-changed"));
+      }
       router.push("/dashboard");
     } catch (err) {
       setError(err.message || "Failed to sign in. Please verify your credentials.");
@@ -39,7 +42,7 @@ export default function LoginPage() {
           width: "100%",
           maxWidth: "460px",
           padding: "2.8rem 2.2rem",
-          background: "rgba(15, 23, 42, 0.75)"
+          background: "var(--bg-card)"
         }}>
           <div style={{ textAlign: "center", marginBottom: "2rem" }}>
             <div style={{
@@ -47,7 +50,7 @@ export default function LoginPage() {
               height: "48px",
               borderRadius: "14px",
               background: "rgba(99, 102, 241, 0.15)",
-              color: "#818cf8",
+              color: "var(--primary)",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
@@ -72,7 +75,7 @@ export default function LoginPage() {
               borderRadius: "var(--radius-md)",
               background: "rgba(244, 63, 94, 0.1)",
               border: "1px solid rgba(244, 63, 94, 0.3)",
-              color: "#fb7185",
+              color: "var(--negative)",
               fontSize: "0.88rem",
               marginBottom: "1.5rem"
             }}>
@@ -134,7 +137,7 @@ export default function LoginPage() {
 
           <div style={{ marginTop: "2rem", textAlign: "center", fontSize: "0.88rem", color: "var(--text-muted)" }}>
             New to MoodMentor?{" "}
-            <Link href="/register" id="link-to-register" style={{ color: "#818cf8", fontWeight: 600 }}>
+            <Link href="/register" id="link-to-register" style={{ color: "var(--primary)", fontWeight: 600 }}>
               Create an account
             </Link>
           </div>

@@ -1,12 +1,14 @@
 import os
 from typing import Optional
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, status
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, status, Response
+from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession
 import pandas as pd
 
 from app.core.database import get_db
 from app.models.user import User
 from app.models.checkin import CheckInLog
+from app.models.emotion import EmotionLog
 from app.schemas.checkin import CheckInCreate, CheckInResponse
 from app.api.deps import get_current_user
 from app.nlp.preprocessor import preprocessor
@@ -55,10 +57,12 @@ async def upload_checkin_file(
     db: AsyncSession = Depends(get_db)
 ):
     """Accepts .xlsx, .csv, .txt, or .pdf file for ingestion."""
+    if file.size is not None and file.size > 5 * 1024 * 1024:
+        raise HTTPException(413, "Document must be no larger than 5 MB.")
     filename = file.filename or "unknown"
     ext = os.path.splitext(filename)[1].lower()
 
-    if ext not in [".xlsx", ".xls", ".csv", ".txt", ".pdf"]:
+    if ext not in [".xlsx", ".csv", ".txt", ".pdf"]:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"Unsupported file format '{ext}'. Only .xlsx, .csv, .txt, and .pdf are supported."
@@ -136,6 +140,14 @@ async def upload_checkin_file(
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to process file: {str(e)}"
+            detail="Could not read this document. Retry with a readable supported file."
         )
+
+
+@router.delete("/history", status_code=204)
+async def delete_reflections(current_user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    await db.execute(delete(EmotionLog).where(EmotionLog.user_id == current_user.id))
+    await db.execute(delete(CheckInLog).where(CheckInLog.user_id == current_user.id))
+    await db.commit()
+    return Response(status_code=204)
 

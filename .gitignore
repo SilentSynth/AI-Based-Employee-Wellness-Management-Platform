@@ -6,3 +6,17 @@ env/
 __pycache__/
 *.pyc
 .env*
+*.db
+*.sqlite3
+.venv/
+backend/data/
+backend/artifacts/
+backend/reports/
+/MoodMentor-Finalise-*/
+
+.next-preview/
+.next-preview-outside/
+.playwright-cli/
+frontend/output/playwright/
+
+.next-build-check/

@@ -11,19 +11,37 @@ export default function Navbar() {
   const router = useRouter();
 
   useEffect(() => {
-    setUser(getCurrentUser());
+    const syncUser = () => {
+      setUser(getCurrentUser());
+    };
+
+    syncUser();
+    window.addEventListener("storage", syncUser);
+    window.addEventListener("auth-changed", syncUser);
+
+    return () => {
+      window.removeEventListener("storage", syncUser);
+      window.removeEventListener("auth-changed", syncUser);
+    };
   }, []);
 
   const handleLogout = () => {
+    // 1. Clear tokens and cookies from storage
     removeAuthToken();
+    // 2. Reset local state
     setUser(null);
+    // 3. Notify global listeners if any
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event("auth-changed"));
+    }
+    // 4. Redirect to login page
     router.push("/login");
   };
 
   return (
-    <header style={{
+    <header className="site-navbar" style={{
       borderBottom: "1px solid var(--bg-card-border)",
-      background: "rgba(8, 11, 17, 0.82)",
+      background: "var(--bg-card)",
       backdropFilter: "blur(14px)",
       WebkitBackdropFilter: "blur(14px)",
       position: "sticky",
@@ -54,8 +72,8 @@ export default function Navbar() {
             <Heart size={20} color="#ffffff" fill="rgba(255, 255, 255, 0.25)" />
           </div>
           <div>
-            <span style={{ fontWeight: 800, fontSize: "1.25rem", letterSpacing: "-0.02em", color: "#ffffff" }}>
-              Mood<span style={{ color: "#818cf8" }}>Mentor</span>
+            <span style={{ fontWeight: 800, fontSize: "1.25rem", letterSpacing: "-0.02em", color: "var(--text-main)" }}>
+              Mood<span style={{ color: "var(--primary)" }}>Mentor</span>
             </span>
           </div>
         </Link>
@@ -94,7 +112,15 @@ export default function Navbar() {
                 id="btn-logout"
                 onClick={handleLogout}
                 className="btn-secondary"
-                style={{ padding: "8px 14px", fontSize: "0.85rem" }}
+                style={{
+                  padding: "8px 14px",
+                  fontSize: "0.85rem",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "6px"
+                }}
+                title="Log out of MoodMentor"
               >
                 <LogOut size={14} />
                 <span>Sign Out</span>
