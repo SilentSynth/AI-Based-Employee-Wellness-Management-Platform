@@ -1,64 +1,81 @@
 # MoodMentor
 
-**AI-Based Employee Wellness Management Platform**
+AI-Based Employee Wellness Management Platform: private reflection, VADER sentiment, local multi-label DistilBERT emotions, optional curated suggestions, saved trends and searchable journal history.
 
-MoodMentor is an intelligent emotional sentiment and confidential reflection telemetry platform built to support workplace well-being, facilitate reflective check-ins, and surface actionable emotional health trends.
+## Final documentation
 
----
+- [Milestone 1 foundation report](docs/MILESTONE_1_DOCUMENTATION.md), [Milestone 2 model report](docs/MILESTONE_2_DOCUMENTATION.md) and [Milestone 3 recommendations/API report](docs/MILESTONE_3_DOCUMENTATION.md)
+- [Milestone 4 implementation and usage guide](docs/MILESTONE_4.md)
+- [Installation and deployment](docs/DEPLOYMENT.md)
+- [API reference](docs/API_REFERENCE.md) and [architecture/data contracts](docs/ARCHITECTURE.md)
+- [Known limitations](docs/LIMITATIONS.md) and [review/demo notes](docs/MILESTONE_4_REVIEW.md)
+- PDF, recording, packages, export samples and measured evidence: `output/milestone4/`
 
-## 🛠 Tech Stack
+## Install the Python library / CLI
 
-- **Backend**: Python 3.11+, FastAPI, SQLAlchemy (Async), PostgreSQL / Supabase, Pydantic v2, NLTK (VADER Sentiment Engine), Pandas & OpenPyXL (Document & Spreadsheet ingestion).
-- **Frontend**: Next.js 14 (App Router), React 18, Vanilla CSS Design System, Lucide React icons.
-- **Security & Auth**: JWT (jose), bcrypt password hashing, CORS Middleware.
+From the repository root on Windows:
 
----
-
-## 🚀 Quick Start
-
-### 1. Backend Setup
-
-```bash
-cd backend
-python -m venv venv
-# Windows:
-.\venv\Scripts\activate
-# Linux/macOS:
-source venv/bin/activate
-
-pip install -r requirements.txt
-python -m nltk.downloader vader_lexicon
+```powershell
+py -3.12 -m venv backend/.venv
+.\backend\.venv\Scripts\python.exe -m pip install .
+.\backend\.venv\Scripts\moodmentor.exe setup
+.\backend\.venv\Scripts\moodmentor.exe doctor
+.\backend\.venv\Scripts\moodmentor.exe analyze --text "I appreciate our progress today."
 ```
 
-#### Run Database Initializer & FastAPI Dev Server:
-```bash
-# Verify schema & tables
-python init_db.py
+The wheel can be installed independently of the repository. The CLI does not require PostgreSQL. Setup explicitly downloads the VADER lexicon once. Analysis is local; no remote inference is used.
 
-# Start Uvicorn server
-uvicorn app.main:app --reload --port 8000
+```python
+from moodmentor import MoodMentor
+with MoodMentor(mode="vader") as mentor:
+    result = mentor.analyze("I appreciate our progress today.")
 ```
-- API Documentation (Swagger UI): `http://localhost:8000/docs`
-- ReDoc: `http://localhost:8000/redoc`
 
----
+Mixed mode requires the `[ml]` extra and the separately supplied model archive. Pass `--mode mixed --model C:/path/to/model`. The current labels are Joy, Sadness, Anger, Fear, Disgust and Optimism. Missing models produce an explicit error; there is no silent mixed-to-VADER fallback.
 
-### 2. Frontend Setup
+## Batch processing and exports
 
-```bash
+With the environment activated, or using the full executable path above:
+
+```powershell
+moodmentor batch --input examples/demo_entries.csv --output results.json
+moodmentor batch --input examples/demo_entries.csv --format csv --output results.csv
+moodmentor batch --input examples/demo_entries.csv --format pdf --output results.pdf
+moodmentor benchmark --input examples/benchmark_500.jsonl --mode mixed --model C:/path/to/model --batch-size 32 --output benchmark.json
+```
+
+CSV/JSONL inputs use one `text` value per row; `--column` selects another field. Entries must be readable and at most 10,000 characters. Examples are synthetic demonstration/throughput inputs, not model-accuracy data.
+
+## Run the web application
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m pip install -e ".[api,ml,test]"
+Copy-Item backend/.env.example backend/.env
+Copy-Item frontend/.env.local.example frontend/.env.local
+```
+
+Edit the backend environment with a stable random secret, actual PostgreSQL connection and absolute model path. Create the database once. Then, from the root:
+
+```powershell
+.\backend\start.ps1
+```
+
+In a second terminal:
+
+```powershell
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
-- Frontend Web App: `http://localhost:3000`
 
----
+Open `http://localhost:3000`; API docs are at `http://localhost:8000/docs`. Development uses `.next-dev`; production builds use `.next`. Layout runs independently; account data and analysis require the API. The UI includes light/dark themes, VADER/mixed current results, trends, searchable/filterable paged history, PDF/CSV downloads, editable suggestion feedback and password-confirmed account deletion.
 
-## 🔒 Confidentiality & Privacy
+## Testing and measured results
 
-Users initiate analysis directly; there is no consent checkbox. Saved reflections are linked to user accounts and stored as database text; application-level encryption and anonymization are not implemented. Users can opt out and delete their own histories. Emotion outputs are uncertain and are not a diagnosis or emergency monitoring service.
+Run `python -m unittest discover -s tests -v` from `backend` after installing the test/training dependencies. Run `npm run build` from `frontend`. `tools/run_m4_checks.py` captures both checks; `backend/tools/verify_milestone4_local.py` verifies PostgreSQL in its own disposable database and provides an isolated demo API. The CI workflow includes package/API contracts and frontend building.
 
+Read the actual test counts and timings in `output/milestone4/evidence/`. The successful local 500-entry mixed CLI benchmark used batch 32; the initial batch-8 miss is retained. Batch throughput is not HTTP p95. Current emotion macro F1 is a previously measured descriptive 74.10% on the separately defined six-emotion task, not 85%. Details and scope are in the final guide.
 
-## Milestone 2
+## Privacy and limitations
 
-Multi-label transformer comparison, optional persistence and owner-scoped deletion are implemented. Training and benchmark evidence remain pending GPU runs. See [implementation and run instructions](docs/MILESTONE_2.md), [Colab notebook](notebooks/MoodMentor_Milestone_2_Colab.ipynb), and [mentor evidence template](docs/MILESTONE_2_REVIEW.md).
+Analysis is user-initiated; temporary results are not stored. Saved records are owner-scoped database text, not application-level encrypted/anonymized fields. Admin views are aggregate only. Private filtered exports include saved feedback and should be managed as account data. Deletion removes live records; backups and previously downloaded files need separate retention. Outputs are uncertain language estimates, not diagnosis or emergency monitoring. Suggestions are curated; stored feedback does not automatically train or personalize the model. See the limitation register before deployment.

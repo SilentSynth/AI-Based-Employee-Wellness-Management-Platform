@@ -11,9 +11,14 @@ SIX_GROUPS = {
     "fear": ["fear", "nervousness"], "disgust": ["disgust"], "neutral": ["neutral"]}
 EXCLUDED_LABELS = ["surprise", "realization", "confusion", "curiosity"]
 TAXONOMIES = {"goemotions28": ORIGINAL_LABELS, "workplace6": SIX_LABELS}
+SEMEVAL_REPLACEMENTS = ['love','optimism','anticipation','pessimism','surprise','trust']
+for replacement in SEMEVAL_REPLACEMENTS:
+    TAXONOMIES[f'semeval6_{replacement}'] = SIX_LABELS[:-1] + [replacement]
 
 
 def map_labels(labels, taxonomy):
+    if isinstance(taxonomy,str) and taxonomy.startswith('semeval6_'):
+        raise ValueError('Native SemEval taxonomies require the SemEval preparer; GoEmotions mapping is not defined')
     if taxonomy not in TAXONOMIES or any(label not in ORIGINAL_LABELS for label in labels):
         raise ValueError("Unknown taxonomy or source label")
     if taxonomy == "goemotions28":

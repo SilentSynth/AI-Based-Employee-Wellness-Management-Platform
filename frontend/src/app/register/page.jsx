@@ -4,8 +4,15 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Navbar from "../../components/Navbar";
+import AuthShell from "../../components/AuthShell";
 import { authApi, setAuthToken, setCurrentUser } from "../../lib/api";
-import { UserPlus, Mail, Lock, Shield, AlertCircle, ArrowRight, Heart } from "lucide-react";
+import { Mail, Lock, UserRound, UsersRound, Building2, Check, AlertCircle, ArrowRight, Heart } from "lucide-react";
+
+const WORKPLACE_ROLES = [
+  { value: "employee", label: "Team member", description: "Individual contributors and team members", icon: UserRound },
+  { value: "manager", label: "Team lead / Manager", description: "People who lead or manage a team", icon: UsersRound },
+  { value: "hr_officer", label: "People operations / HR", description: "HR and people operations professionals", icon: Building2 },
+];
 
 export default function RegisterPage() {
   const [email, setEmail] = useState("");
@@ -38,7 +45,7 @@ export default function RegisterPage() {
   return (
     <>
       <Navbar />
-      <main style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "3rem 1.5rem" }}>
+      <AuthShell register>
         <div className="glass-panel animate-fade-in" style={{
           width: "100%",
           maxWidth: "480px",
@@ -126,25 +133,19 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            <div>
-              <label htmlFor="reg-role" style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, color: "var(--text-muted)", marginBottom: "6px" }}>
-                Your Workplace Role
-              </label>
-              <div style={{ position: "relative" }}>
-                <select
-                  id="reg-role"
-                  value={role}
-                  onChange={(e) => setRole(e.target.value)}
-                  className="form-input"
-                  style={{ paddingLeft: "42px", appearance: "none" }}
-                >
-                  <option value="employee">Team Member / Contributor</option>
-                  <option value="manager">Team Lead / Manager</option>
-                  <option value="hr_officer">People Operations / HR</option>
-                </select>
-                <Shield size={18} color="var(--text-subtle)" style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)" }} />
+            <fieldset className="workplace-roles" disabled={loading}>
+              <legend>Your workplace role</legend>
+              <div className="workplace-role-options">
+                {WORKPLACE_ROLES.map(({ value, label, description, icon: Icon }) => <label className="workplace-role-option" key={value}>
+                  <input className="workplace-role-radio" type="radio" name="workplace-role" value={value} checked={role === value} onChange={event => setRole(event.target.value)}/>
+                  <span className="workplace-role-card">
+                    <span className="workplace-role-icon" aria-hidden="true"><Icon size={20}/></span>
+                    <span className="workplace-role-copy"><strong>{label}</strong><span>{description}</span></span>
+                    <span className="workplace-role-check" aria-hidden="true">{role === value && <Check size={13} strokeWidth={3}/>}</span>
+                  </span>
+                </label>)}
               </div>
-            </div>
+            </fieldset>
 
             <button
               id="btn-submit-register"
@@ -165,7 +166,7 @@ export default function RegisterPage() {
             </Link>
           </div>
         </div>
-      </main>
+      </AuthShell>
     </>
   );
 }

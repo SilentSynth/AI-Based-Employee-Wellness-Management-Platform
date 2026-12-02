@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./visual-refresh.css";
 import ThemeToggle from "../components/ThemeToggle";
 
 export const metadata = {

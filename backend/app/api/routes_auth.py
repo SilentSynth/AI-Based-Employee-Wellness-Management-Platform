@@ -1,8 +1,12 @@
 import logging
 import socket
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Response, status
+from starlette.concurrency import run_in_threadpool
+from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
+from fastapi.security import OAuth2PasswordRequestForm
+from pydantic import BaseModel, Field, SecretStr, ValidationError
 
 from app.core.database import get_db
 from app.core.security import create_access_token, get_password_hash, verify_password
@@ -10,6 +14,10 @@ from app.models.user import User
 from app.schemas.user import TokenResponse, UserCreate, UserLogin
 from app.schemas.user import UserResponse
 from app.api.deps import get_current_user
+from app.models.checkin import CheckInLog
+from app.models.emotion import EmotionLog
+from app.models.recommendation import Recommendation, RecommendationFeedback, RecommendationComment, ProcessingReceipt
+from app.services.api_metrics import api_metrics
 
 logger = logging.getLogger(__name__)
 
@@ -93,3 +101,37 @@ async def login_user(user_in: UserLogin, db: AsyncSession = Depends(get_db)):
 @router.get("/me", response_model=UserResponse)
 async def profile(user: User = Depends(get_current_user)):
     return user
+
+
+class DeleteAccountRequest(BaseModel):
+    password: SecretStr = Field(min_length=1, max_length=72)
+
+
+@router.delete('/me', status_code=204)
+async def delete_account(payload: DeleteAccountRequest, user: User = Depends(get_current_user),
+                         db: AsyncSession = Depends(get_db)):
+    """Reauthenticate and atomically remove only this account and its linked data."""
+    current = (await db.execute(select(User).where(User.id == user.id).with_for_update())).scalar_one_or_none()
+    if current is None:
+        raise HTTPException(401, 'Account no longer exists.')
+    if not await run_in_threadpool(verify_password, payload.password.get_secret_value(), current.hashed_password):
+        raise HTTPException(403, 'Incorrect password. Your account has not been deleted.')
+    user_id = current.id
+    # Explicit order works with existing PostgreSQL FKs and SQLite test databases.
+    # One commit ensures any failure rolls the entire deletion back.
+    for model in [RecommendationComment, RecommendationFeedback, ProcessingReceipt, Recommendation, EmotionLog, CheckInLog]:
+        await db.execute(delete(model).where(model.user_id == user_id))
+    await db.execute(delete(User).where(User.id == user_id))
+    await db.commit()
+    api_metrics.forget(user_id)
+    return Response(status_code=204)
+
+
+@router.post('/token',response_model=TokenResponse)
+async def token(form: OAuth2PasswordRequestForm = Depends(), db: AsyncSession = Depends(get_db)):
+    """OAuth2 form endpoint for the interactive /docs Authorize button; username is email."""
+    try:
+        credentials=UserLogin(email=form.username,password=form.password)
+    except ValidationError:
+        raise HTTPException(401,'Incorrect email or password.') from None
+    return await login_user(credentials,db)

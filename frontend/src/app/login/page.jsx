@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Navbar from "../../components/Navbar";
+import AuthShell from "../../components/AuthShell";
 import { authApi, setAuthToken, setCurrentUser } from "../../lib/api";
 import { LogIn, Mail, Lock, AlertCircle, ArrowRight, Heart } from "lucide-react";
 
@@ -37,7 +38,7 @@ export default function LoginPage() {
   return (
     <>
       <Navbar />
-      <main style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "3rem 1.5rem" }}>
+      <AuthShell>
         <div className="glass-panel animate-fade-in" style={{
           width: "100%",
           maxWidth: "460px",
@@ -142,7 +143,7 @@ export default function LoginPage() {
             </Link>
           </div>
         </div>
-      </main>
+      </AuthShell>
     </>
   );
 }

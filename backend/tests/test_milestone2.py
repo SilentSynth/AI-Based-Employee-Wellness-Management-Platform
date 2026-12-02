@@ -17,6 +17,7 @@ from app.models.base import Base
 from app.models.user import User
 from app.models.emotion import EmotionLog
 from app.models.checkin import CheckInLog
+from app.models.recommendation import Recommendation, RecommendationFeedback, RecommendationComment, ProcessingReceipt
 from app.core.database import get_db
 from app.core.security import create_access_token, get_password_hash
 from app.api.routes_auth import router as auth_router
@@ -55,7 +56,7 @@ class ApiTests(unittest.TestCase):
     def setUp(self):
         async def reset():
             async with self.sessions() as db:
-                for model in [EmotionLog, CheckInLog, User]:
+                for model in [RecommendationComment, RecommendationFeedback, ProcessingReceipt, Recommendation, EmotionLog, CheckInLog, User]:
                     await db.execute(delete(model))
                 db.add_all([User(id="alice", email="alice@example.org", hashed_password=self.password_hash, role="employee"),
                             User(id="bob", email="bob@example.org", hashed_password=self.password_hash, role="employee")])

@@ -1,0 +1,6 @@
+{
+  "moodmentor/core.py": true,
+  "moodmentor/cli.py": true,
+  "moodmentor/exports.py": true,
+  "app/nlp/emotion_engine.py": true
+}

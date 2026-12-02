@@ -6,8 +6,10 @@ if (-not (Test-Path -LiteralPath $backendPython)) {
 }
 Push-Location $PSScriptRoot
 try {
-    & $backendPython -c "import torch, transformers, uvicorn"
-    if ($LASTEXITCODE -ne 0) { throw 'Install requirements.txt and requirements-ml.txt into backend/.venv before starting.' }
+    if (-not $env:OMP_NUM_THREADS) { $env:OMP_NUM_THREADS = '2' }
+    if (-not $env:MKL_NUM_THREADS) { $env:MKL_NUM_THREADS = '2' }
+    & $backendPython -c "import uvicorn"
+    if ($LASTEXITCODE -ne 0) { throw 'Install API dependencies into backend/.venv before starting.' }
     & $backendPython -m uvicorn app.main:app --reload
 } finally {
     Pop-Location

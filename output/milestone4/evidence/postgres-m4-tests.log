@@ -1,0 +1,16 @@
+{"completed_rows": 1, "duration_seconds": 0.0096, "target_met": false}
+C:\Users\hdnay\Desktop\wellnessmanagement\AI-Based-Employee-Wellness-Management-Platform\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_combined_filters_literal_search_and_utc_dates (tests.test_milestone4.JournalSearchExportTests.test_combined_filters_literal_search_and_utc_dates) ... ok
+test_csv_export_matches_filters_preserves_feedback_and_blocks_formulas (tests.test_milestone4.JournalSearchExportTests.test_csv_export_matches_filters_preserves_feedback_and_blocks_formulas) ... ok
+test_oversized_export_is_rejected_instead_of_silently_truncated (tests.test_milestone4.JournalSearchExportTests.test_oversized_export_is_rejected_instead_of_silently_truncated) ... ok
+test_pagination_validation_and_isolation (tests.test_milestone4.JournalSearchExportTests.test_pagination_validation_and_isolation) ... ok
+test_pdf_export_contains_original_saved_results_and_empty_export (tests.test_milestone4.JournalSearchExportTests.test_pdf_export_contains_original_saved_results_and_empty_export) ... ok
+test_csv_jsonl_batch_and_cli_output (tests.test_milestone4.PackagePipelineTests.test_csv_jsonl_batch_and_cli_output) ... ok
+test_no_silent_mixed_fallback_or_invalid_dataset_success (tests.test_milestone4.PackagePipelineTests.test_no_silent_mixed_fallback_or_invalid_dataset_success) ... ok
+test_real_vader_input_to_optional_recommendations_without_database (tests.test_milestone4.PackagePipelineTests.test_real_vader_input_to_optional_recommendations_without_database) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 40.825s
+
+OK

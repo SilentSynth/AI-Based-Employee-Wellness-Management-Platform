@@ -7,6 +7,8 @@ class Settings(BaseSettings):
     API_V1_STR: str = "/api/v1"
     SECRET_KEY: str = os.getenv("SECRET_KEY", secrets.token_urlsafe(48))
     EMOTION_MODEL_PATH: str = ""
+    CORS_ORIGINS: str = 'http://localhost:3000,http://127.0.0.1:3000'
+    INSTANCE_ID: str = 'local'
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 1 day
 

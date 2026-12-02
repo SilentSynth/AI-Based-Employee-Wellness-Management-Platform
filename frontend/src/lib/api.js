@@ -112,6 +112,10 @@ export const authApi = {
       body: JSON.stringify({ email, password }),
     }),
   getProfile: () => apiRequest("/auth/me"),
+  deleteAccount: (password) => apiRequest("/auth/me", {
+    method: "DELETE",
+    body: JSON.stringify({ password }),
+  }),
 };
 
 export const checkinApi = {
@@ -166,4 +170,20 @@ export async function downloadInsightsExport() {
   a.click();
   a.remove();
   window.URL.revokeObjectURL(url);
+}
+
+export async function downloadJournalExport(filters, format) {
+  const response = await fetch(`${API_BASE_URL}/journal/export`, {
+    method: "POST",
+    headers: { Authorization:`Bearer ${getAuthToken()}`, "Content-Type":"application/json" },
+    body:JSON.stringify({...filters, format}),
+  });
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    throw new Error(typeof data.detail === "string" ? data.detail : "Could not export these journal entries.");
+  }
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a"); link.href=url; link.download=`MoodMentor_Journal.${format}`;
+  document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
 }

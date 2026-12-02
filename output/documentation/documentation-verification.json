@@ -1,0 +1,26 @@
+[
+  {
+    "milestone": 1,
+    "pages": 6,
+    "author": "Hrishikesh D. Nayak",
+    "name_on_every_page": true
+  },
+  {
+    "milestone": 2,
+    "pages": 5,
+    "author": "Hrishikesh D. Nayak",
+    "name_on_every_page": true
+  },
+  {
+    "milestone": 3,
+    "pages": 6,
+    "author": "Hrishikesh D. Nayak",
+    "name_on_every_page": true
+  },
+  {
+    "milestone": 4,
+    "pages": 10,
+    "author": "Hrishikesh D. Nayak",
+    "name_on_every_page": true
+  }
+]

@@ -9,6 +9,7 @@ from app.core.database import get_db
 from app.models.user import User
 from app.models.checkin import CheckInLog
 from app.models.emotion import EmotionLog
+from app.services.recommendations import remove_linked_records
 from app.schemas.checkin import CheckInCreate, CheckInResponse
 from app.api.deps import get_current_user
 from app.nlp.preprocessor import preprocessor
@@ -146,6 +147,7 @@ async def upload_checkin_file(
 
 @router.delete("/history", status_code=204)
 async def delete_reflections(current_user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    await remove_linked_records(db,current_user.id)
     await db.execute(delete(EmotionLog).where(EmotionLog.user_id == current_user.id))
     await db.execute(delete(CheckInLog).where(CheckInLog.user_id == current_user.id))
     await db.commit()

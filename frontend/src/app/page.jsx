@@ -18,11 +18,11 @@ export default function LandingPage() {
   return (
     <>
       <Navbar />
-      <main style={{ flex: 1, padding: "2rem 1.5rem" }}>
+      <main className="landing-page" style={{ flex: 1, padding: "2rem 1.5rem" }}>
         <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
           
           {/* Hero Section */}
-          <section style={{ textAlign: "center", padding: "5rem 1rem 4rem" }}>
+          <section className="landing-hero" style={{ textAlign: "center", padding: "5rem 1rem 4rem" }}>
             
             {/* Pill Tag */}
             <div style={{ 

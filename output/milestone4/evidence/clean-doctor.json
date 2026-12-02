@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "python": "3.12.5",
+  "vader_lexicon": true,
+  "torch_installed": false,
+  "transformers_installed": false,
+  "model_environment_configured": false
+}

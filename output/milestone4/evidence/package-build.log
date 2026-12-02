@@ -1,0 +1,285 @@
+* Getting build dependencies for sdist...
+running egg_info
+writing backend\moodmentor.egg-info\PKG-INFO
+writing dependency_links to backend\moodmentor.egg-info\dependency_links.txt
+writing entry points to backend\moodmentor.egg-info\entry_points.txt
+writing requirements to backend\moodmentor.egg-info\requires.txt
+writing top-level names to backend\moodmentor.egg-info\top_level.txt
+reading manifest file 'backend\moodmentor.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+no previously-included directories found matching 'backend\data'
+no previously-included directories found matching 'backend\artifacts'
+no previously-included directories found matching 'backend\reports'
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '*.pyc' found anywhere in distribution
+warning: no previously-included files matching '.env' found anywhere in distribution
+warning: no previously-included files matching '*.db' found anywhere in distribution
+writing manifest file 'backend\moodmentor.egg-info\SOURCES.txt'
+* Building sdist...
+running sdist
+running egg_info
+writing backend\moodmentor.egg-info\PKG-INFO
+writing dependency_links to backend\moodmentor.egg-info\dependency_links.txt
+writing entry points to backend\moodmentor.egg-info\entry_points.txt
+writing requirements to backend\moodmentor.egg-info\requires.txt
+writing top-level names to backend\moodmentor.egg-info\top_level.txt
+reading manifest file 'backend\moodmentor.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+no previously-included directories found matching 'backend\data'
+no previously-included directories found matching 'backend\artifacts'
+no previously-included directories found matching 'backend\reports'
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '*.pyc' found anywhere in distribution
+warning: no previously-included files matching '.env' found anywhere in distribution
+warning: no previously-included files matching '*.db' found anywhere in distribution
+writing manifest file 'backend\moodmentor.egg-info\SOURCES.txt'
+running check
+creating moodmentor-1.0.0
+creating moodmentor-1.0.0\backend\app
+creating moodmentor-1.0.0\backend\app\api
+creating moodmentor-1.0.0\backend\app\api\v1\endpoints
+creating moodmentor-1.0.0\backend\app\core
+creating moodmentor-1.0.0\backend\app\models
+creating moodmentor-1.0.0\backend\app\nlp
+creating moodmentor-1.0.0\backend\app\schemas
+creating moodmentor-1.0.0\backend\app\services
+creating moodmentor-1.0.0\backend\moodmentor
+creating moodmentor-1.0.0\backend\moodmentor.egg-info
+copying files to moodmentor-1.0.0...
+copying MANIFEST.in -> moodmentor-1.0.0
+copying README.md -> moodmentor-1.0.0
+copying pyproject.toml -> moodmentor-1.0.0
+copying backend\app\main.py -> moodmentor-1.0.0\backend\app
+copying backend\app\api\deps.py -> moodmentor-1.0.0\backend\app\api
+copying backend\app\api\routes_analytics.py -> moodmentor-1.0.0\backend\app\api
+copying backend\app\api\routes_auth.py -> moodmentor-1.0.0\backend\app\api
+copying backend\app\api\routes_checkin.py -> moodmentor-1.0.0\backend\app\api
+copying backend\app\api\routes_dashboard.py -> moodmentor-1.0.0\backend\app\api
+copying backend\app\api\routes_emotions.py -> moodmentor-1.0.0\backend\app\api
+copying backend\app\api\routes_insights.py -> moodmentor-1.0.0\backend\app\api
+copying backend\app\api\routes_journal.py -> moodmentor-1.0.0\backend\app\api
+copying backend\app\api\routes_recommendations.py -> moodmentor-1.0.0\backend\app\api
+copying backend\app\api\v1\endpoints\insights.py -> moodmentor-1.0.0\backend\app\api\v1\endpoints
+copying backend\app\core\config.py -> moodmentor-1.0.0\backend\app\core
+copying backend\app\core\database.py -> moodmentor-1.0.0\backend\app\core
+copying backend\app\core\security.py -> moodmentor-1.0.0\backend\app\core
+copying backend\app\models\__init__.py -> moodmentor-1.0.0\backend\app\models
+copying backend\app\models\base.py -> moodmentor-1.0.0\backend\app\models
+copying backend\app\models\checkin.py -> moodmentor-1.0.0\backend\app\models
+copying backend\app\models\emotion.py -> moodmentor-1.0.0\backend\app\models
+copying backend\app\models\recommendation.py -> moodmentor-1.0.0\backend\app\models
+copying backend\app\models\user.py -> moodmentor-1.0.0\backend\app\models
+copying backend\app\nlp\clause_evidence.py -> moodmentor-1.0.0\backend\app\nlp
+copying backend\app\nlp\document_reader.py -> moodmentor-1.0.0\backend\app\nlp
+copying backend\app\nlp\emotion_engine.py -> moodmentor-1.0.0\backend\app\nlp
+copying backend\app\nlp\inference_queue.py -> moodmentor-1.0.0\backend\app\nlp
+copying backend\app\nlp\preprocessor.py -> moodmentor-1.0.0\backend\app\nlp
+copying backend\app\nlp\residual_head.py -> moodmentor-1.0.0\backend\app\nlp
+copying backend\app\nlp\taxonomy.py -> moodmentor-1.0.0\backend\app\nlp
+copying backend\app\nlp\vader_engine.py -> moodmentor-1.0.0\backend\app\nlp
+copying backend\app\schemas\checkin.py -> moodmentor-1.0.0\backend\app\schemas
+copying backend\app\schemas\user.py -> moodmentor-1.0.0\backend\app\schemas
+copying backend\app\services\__init__.py -> moodmentor-1.0.0\backend\app\services
+copying backend\app\services\api_metrics.py -> moodmentor-1.0.0\backend\app\services
+copying backend\app\services\journal.py -> moodmentor-1.0.0\backend\app\services
+copying backend\app\services\recommendations.py -> moodmentor-1.0.0\backend\app\services
+copying backend\moodmentor\__init__.py -> moodmentor-1.0.0\backend\moodmentor
+copying backend\moodmentor\cli.py -> moodmentor-1.0.0\backend\moodmentor
+copying backend\moodmentor\core.py -> moodmentor-1.0.0\backend\moodmentor
+copying backend\moodmentor\exports.py -> moodmentor-1.0.0\backend\moodmentor
+copying backend\moodmentor.egg-info\PKG-INFO -> moodmentor-1.0.0\backend\moodmentor.egg-info
+copying backend\moodmentor.egg-info\SOURCES.txt -> moodmentor-1.0.0\backend\moodmentor.egg-info
+copying backend\moodmentor.egg-info\dependency_links.txt -> moodmentor-1.0.0\backend\moodmentor.egg-info
+copying backend\moodmentor.egg-info\entry_points.txt -> moodmentor-1.0.0\backend\moodmentor.egg-info
+copying backend\moodmentor.egg-info\requires.txt -> moodmentor-1.0.0\backend\moodmentor.egg-info
+copying backend\moodmentor.egg-info\top_level.txt -> moodmentor-1.0.0\backend\moodmentor.egg-info
+Writing moodmentor-1.0.0\setup.cfg
+Creating tar archive
+removing 'moodmentor-1.0.0' (and everything under it)
+* Building wheel from sdist
+* Getting build dependencies for wheel...
+running egg_info
+writing backend\moodmentor.egg-info\PKG-INFO
+writing dependency_links to backend\moodmentor.egg-info\dependency_links.txt
+writing entry points to backend\moodmentor.egg-info\entry_points.txt
+writing requirements to backend\moodmentor.egg-info\requires.txt
+writing top-level names to backend\moodmentor.egg-info\top_level.txt
+reading manifest file 'backend\moodmentor.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+no previously-included directories found matching 'backend\data'
+no previously-included directories found matching 'backend\artifacts'
+no previously-included directories found matching 'backend\reports'
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '*.pyc' found anywhere in distribution
+warning: no previously-included files matching '.env' found anywhere in distribution
+warning: no previously-included files matching '*.db' found anywhere in distribution
+writing manifest file 'backend\moodmentor.egg-info\SOURCES.txt'
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build\lib\app
+copying backend\app\main.py -> build\lib\app
+creating build\lib\moodmentor
+copying backend\moodmentor\cli.py -> build\lib\moodmentor
+copying backend\moodmentor\core.py -> build\lib\moodmentor
+copying backend\moodmentor\exports.py -> build\lib\moodmentor
+copying backend\moodmentor\__init__.py -> build\lib\moodmentor
+creating build\lib\app\api
+copying backend\app\api\deps.py -> build\lib\app\api
+copying backend\app\api\routes_analytics.py -> build\lib\app\api
+copying backend\app\api\routes_auth.py -> build\lib\app\api
+copying backend\app\api\routes_checkin.py -> build\lib\app\api
+copying backend\app\api\routes_dashboard.py -> build\lib\app\api
+copying backend\app\api\routes_emotions.py -> build\lib\app\api
+copying backend\app\api\routes_insights.py -> build\lib\app\api
+copying backend\app\api\routes_journal.py -> build\lib\app\api
+copying backend\app\api\routes_recommendations.py -> build\lib\app\api
+creating build\lib\app\core
+copying backend\app\core\config.py -> build\lib\app\core
+copying backend\app\core\database.py -> build\lib\app\core
+copying backend\app\core\security.py -> build\lib\app\core
+creating build\lib\app\models
+copying backend\app\models\base.py -> build\lib\app\models
+copying backend\app\models\checkin.py -> build\lib\app\models
+copying backend\app\models\emotion.py -> build\lib\app\models
+copying backend\app\models\recommendation.py -> build\lib\app\models
+copying backend\app\models\user.py -> build\lib\app\models
+copying backend\app\models\__init__.py -> build\lib\app\models
+creating build\lib\app\nlp
+copying backend\app\nlp\clause_evidence.py -> build\lib\app\nlp
+copying backend\app\nlp\document_reader.py -> build\lib\app\nlp
+copying backend\app\nlp\emotion_engine.py -> build\lib\app\nlp
+copying backend\app\nlp\inference_queue.py -> build\lib\app\nlp
+copying backend\app\nlp\preprocessor.py -> build\lib\app\nlp
+copying backend\app\nlp\residual_head.py -> build\lib\app\nlp
+copying backend\app\nlp\taxonomy.py -> build\lib\app\nlp
+copying backend\app\nlp\vader_engine.py -> build\lib\app\nlp
+creating build\lib\app\schemas
+copying backend\app\schemas\checkin.py -> build\lib\app\schemas
+copying backend\app\schemas\user.py -> build\lib\app\schemas
+creating build\lib\app\services
+copying backend\app\services\api_metrics.py -> build\lib\app\services
+copying backend\app\services\journal.py -> build\lib\app\services
+copying backend\app\services\recommendations.py -> build\lib\app\services
+copying backend\app\services\__init__.py -> build\lib\app\services
+creating build\lib\app\api\v1\endpoints
+copying backend\app\api\v1\endpoints\insights.py -> build\lib\app\api\v1\endpoints
+installing to build\bdist.win-amd64\wheel
+running install
+running install_lib
+creating build\bdist.win-amd64\wheel
+creating build\bdist.win-amd64\wheel\app
+creating build\bdist.win-amd64\wheel\app\api
+copying build\lib\app\api\deps.py -> build\bdist.win-amd64\wheel\.\app\api
+copying build\lib\app\api\routes_analytics.py -> build\bdist.win-amd64\wheel\.\app\api
+copying build\lib\app\api\routes_auth.py -> build\bdist.win-amd64\wheel\.\app\api
+copying build\lib\app\api\routes_checkin.py -> build\bdist.win-amd64\wheel\.\app\api
+copying build\lib\app\api\routes_dashboard.py -> build\bdist.win-amd64\wheel\.\app\api
+copying build\lib\app\api\routes_emotions.py -> build\bdist.win-amd64\wheel\.\app\api
+copying build\lib\app\api\routes_insights.py -> build\bdist.win-amd64\wheel\.\app\api
+copying build\lib\app\api\routes_journal.py -> build\bdist.win-amd64\wheel\.\app\api
+copying build\lib\app\api\routes_recommendations.py -> build\bdist.win-amd64\wheel\.\app\api
+creating build\bdist.win-amd64\wheel\app\api\v1
+creating build\bdist.win-amd64\wheel\app\api\v1\endpoints
+copying build\lib\app\api\v1\endpoints\insights.py -> build\bdist.win-amd64\wheel\.\app\api\v1\endpoints
+creating build\bdist.win-amd64\wheel\app\core
+copying build\lib\app\core\config.py -> build\bdist.win-amd64\wheel\.\app\core
+copying build\lib\app\core\database.py -> build\bdist.win-amd64\wheel\.\app\core
+copying build\lib\app\core\security.py -> build\bdist.win-amd64\wheel\.\app\core
+copying build\lib\app\main.py -> build\bdist.win-amd64\wheel\.\app
+creating build\bdist.win-amd64\wheel\app\models
+copying build\lib\app\models\base.py -> build\bdist.win-amd64\wheel\.\app\models
+copying build\lib\app\models\checkin.py -> build\bdist.win-amd64\wheel\.\app\models
+copying build\lib\app\models\emotion.py -> build\bdist.win-amd64\wheel\.\app\models
+copying build\lib\app\models\recommendation.py -> build\bdist.win-amd64\wheel\.\app\models
+copying build\lib\app\models\user.py -> build\bdist.win-amd64\wheel\.\app\models
+copying build\lib\app\models\__init__.py -> build\bdist.win-amd64\wheel\.\app\models
+creating build\bdist.win-amd64\wheel\app\nlp
+copying build\lib\app\nlp\clause_evidence.py -> build\bdist.win-amd64\wheel\.\app\nlp
+copying build\lib\app\nlp\document_reader.py -> build\bdist.win-amd64\wheel\.\app\nlp
+copying build\lib\app\nlp\emotion_engine.py -> build\bdist.win-amd64\wheel\.\app\nlp
+copying build\lib\app\nlp\inference_queue.py -> build\bdist.win-amd64\wheel\.\app\nlp
+copying build\lib\app\nlp\preprocessor.py -> build\bdist.win-amd64\wheel\.\app\nlp
+copying build\lib\app\nlp\residual_head.py -> build\bdist.win-amd64\wheel\.\app\nlp
+copying build\lib\app\nlp\taxonomy.py -> build\bdist.win-amd64\wheel\.\app\nlp
+copying build\lib\app\nlp\vader_engine.py -> build\bdist.win-amd64\wheel\.\app\nlp
+creating build\bdist.win-amd64\wheel\app\schemas
+copying build\lib\app\schemas\checkin.py -> build\bdist.win-amd64\wheel\.\app\schemas
+copying build\lib\app\schemas\user.py -> build\bdist.win-amd64\wheel\.\app\schemas
+creating build\bdist.win-amd64\wheel\app\services
+copying build\lib\app\services\api_metrics.py -> build\bdist.win-amd64\wheel\.\app\services
+copying build\lib\app\services\journal.py -> build\bdist.win-amd64\wheel\.\app\services
+copying build\lib\app\services\recommendations.py -> build\bdist.win-amd64\wheel\.\app\services
+copying build\lib\app\services\__init__.py -> build\bdist.win-amd64\wheel\.\app\services
+creating build\bdist.win-amd64\wheel\moodmentor
+copying build\lib\moodmentor\cli.py -> build\bdist.win-amd64\wheel\.\moodmentor
+copying build\lib\moodmentor\core.py -> build\bdist.win-amd64\wheel\.\moodmentor
+copying build\lib\moodmentor\exports.py -> build\bdist.win-amd64\wheel\.\moodmentor
+copying build\lib\moodmentor\__init__.py -> build\bdist.win-amd64\wheel\.\moodmentor
+running install_egg_info
+running egg_info
+writing backend\moodmentor.egg-info\PKG-INFO
+writing dependency_links to backend\moodmentor.egg-info\dependency_links.txt
+writing entry points to backend\moodmentor.egg-info\entry_points.txt
+writing requirements to backend\moodmentor.egg-info\requires.txt
+writing top-level names to backend\moodmentor.egg-info\top_level.txt
+reading manifest file 'backend\moodmentor.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+no previously-included directories found matching 'backend\data'
+no previously-included directories found matching 'backend\artifacts'
+no previously-included directories found matching 'backend\reports'
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '*.pyc' found anywhere in distribution
+warning: no previously-included files matching '.env' found anywhere in distribution
+warning: no previously-included files matching '*.db' found anywhere in distribution
+writing manifest file 'backend\moodmentor.egg-info\SOURCES.txt'
+Copying backend\moodmentor.egg-info to build\bdist.win-amd64\wheel\.\moodmentor-1.0.0-py3.12.egg-info
+running install_scripts
+creating build\bdist.win-amd64\wheel\moodmentor-1.0.0.dist-info\WHEEL
+creating 'C:\\Users\\hdnay\\Desktop\\wellnessmanagement\\AI-Based-Employee-Wellness-Management-Platform\\dist\\.tmp-yv_le_4u\\moodmentor-1.0.0-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
+adding 'app/main.py'
+adding 'app/api/deps.py'
+adding 'app/api/routes_analytics.py'
+adding 'app/api/routes_auth.py'
+adding 'app/api/routes_checkin.py'
+adding 'app/api/routes_dashboard.py'
+adding 'app/api/routes_emotions.py'
+adding 'app/api/routes_insights.py'
+adding 'app/api/routes_journal.py'
+adding 'app/api/routes_recommendations.py'
+adding 'app/api/v1/endpoints/insights.py'
+adding 'app/core/config.py'
+adding 'app/core/database.py'
+adding 'app/core/security.py'
+adding 'app/models/__init__.py'
+adding 'app/models/base.py'
+adding 'app/models/checkin.py'
+adding 'app/models/emotion.py'
+adding 'app/models/recommendation.py'
+adding 'app/models/user.py'
+adding 'app/nlp/clause_evidence.py'
+adding 'app/nlp/document_reader.py'
+adding 'app/nlp/emotion_engine.py'
+adding 'app/nlp/inference_queue.py'
+adding 'app/nlp/preprocessor.py'
+adding 'app/nlp/residual_head.py'
+adding 'app/nlp/taxonomy.py'
+adding 'app/nlp/vader_engine.py'
+adding 'app/schemas/checkin.py'
+adding 'app/schemas/user.py'
+adding 'app/services/__init__.py'
+adding 'app/services/api_metrics.py'
+adding 'app/services/journal.py'
+adding 'app/services/recommendations.py'
+adding 'moodmentor/__init__.py'
+adding 'moodmentor/cli.py'
+adding 'moodmentor/core.py'
+adding 'moodmentor/exports.py'
+adding 'moodmentor-1.0.0.dist-info/METADATA'
+adding 'moodmentor-1.0.0.dist-info/WHEEL'
+adding 'moodmentor-1.0.0.dist-info/entry_points.txt'
+adding 'moodmentor-1.0.0.dist-info/top_level.txt'
+adding 'moodmentor-1.0.0.dist-info/RECORD'
+removing build\bdist.win-amd64\wheel
+Successfully built moodmentor-1.0.0.tar.gz and moodmentor-1.0.0-py3-none-any.whl

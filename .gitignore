@@ -3,6 +3,7 @@ frontend/node_modules/
 venv/
 env/
 .next/
+.next-dev/
 __pycache__/
 *.pyc
 .env*
@@ -20,3 +21,14 @@ backend/reports/
 frontend/output/playwright/
 
 .next-build-check/
+.next-dashboard-preview/
+tmp/
+build/
+dist/
+*.egg-info/
+!backend/.env.example
+!frontend/.env.local.example
+output/milestone4/*.zip
+output/milestone4/*.webm
+output/milestone4/*.mp4
+output/milestone4/packages/

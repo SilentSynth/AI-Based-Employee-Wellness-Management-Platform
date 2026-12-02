@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Sparkles, Upload } from "lucide-react";
 import { apiRequest } from "../lib/api";
+import { RecommendationCards } from "./Recommendations";
 
-const COLORS = { joy: "#e8b637", sadness: "#5c8dea", anger: "#e27b83", fear: "#a184d6", disgust: "#55ab94", neutral: "#98a5b9" };
+const COLORS = { joy: "#e8b637", sadness: "#5c8dea", anger: "#e27b83", fear: "#a184d6", disgust: "#55ab94", optimism: "#ed9954", neutral: "#98a5b9" };
 const title = value => value.charAt(0).toUpperCase() + value.slice(1);
 const percent = value => `${(value * 100).toFixed(1)}%`;
 
@@ -38,9 +39,10 @@ function CurrentAnalysis({ result, submitted }) {
   const top = (detected.length ? detected : scores).slice(0, 3);
   const emotionalLabels = detected.filter(item => item.label !== "neutral");
   const negativeLabels = new Set(["sadness", "anger", "fear", "disgust"]);
+  const positiveLabels = new Set(["joy", "optimism"]);
   const differingResults = emotionalLabels.length > 0 && (
     (baseline.polarity === "Positive" && emotionalLabels.every(item => negativeLabels.has(item.label))) ||
-    (baseline.polarity === "Negative" && emotionalLabels.every(item => item.label === "joy"))
+    (baseline.polarity === "Negative" && emotionalLabels.every(item => positiveLabels.has(item.label)))
   );
   const vaderPanel = (
     <article className="current-tone">
@@ -57,6 +59,7 @@ function CurrentAnalysis({ result, submitted }) {
     <div className="current-analysis-heading"><div><p className="overview-eyebrow">Your latest result</p><h3 id="current-analysis-title">Current analysis</h3></div><span className="analysis-kind">{result.mode === "mixed" ? "Mixed emotions" : "VADER sentiment"}</span></div>
     <blockquote className="analyzed-reflection">{submitted.filename ? `Document: ${submitted.filename}` : submitted.text}</blockquote>
     {result.input_truncated && <p className="analysis-chart-note">This result covers the first 10,000 characters of your document.</p>}
+    {result.safety && <aside className="human-support-notice" role="note"><h4>Human support may be helpful</h4><p>{result.safety.message}</p><small>This is an automated wording check, not a clinical assessment. Nobody is automatically contacted.</small></aside>}
     {result.transformer && <div className="emotion-model-summary"><h4>Emotion model result</h4><p>{detected.length ? <>Suggested emotions: <strong>{detected.map(item => title(item.label)).join(", ")}</strong></> : "No emotion reached the model’s detection threshold."}</p></div>}
     {differingResults && <p className="analysis-model-difference" role="note">The emotion model suggests {emotionalLabels.map(item => title(item.label)).join(", ")}, while VADER rates the wording as {baseline.polarity.toLowerCase()}. These are separate model outputs; VADER can miss context.</p>}
     {!result.transformer && vaderPanel}
@@ -68,6 +71,7 @@ function CurrentAnalysis({ result, submitted }) {
         <details className="all-emotion-scores"><summary>View all emotion scores</summary><ul>{scores.map(item => <li key={item.label}><span>{title(item.label)}<small>{item.selected ? "Detected" : "Not detected"}</small>{item.evidence && <small className="emotion-evidence">Whole text: {percent(item.evidence.full_text_score)} · Clause: {percent(item.evidence.clause_score)}</small>}</span><strong>{percent(item.confidence)}</strong></li>)}</ul></details>
       </article>
     </div>}
+    {!!result.recommendations?.length && <section className="current-recommendations" aria-label="Suggestions for this entry"><h4>Optional suggestions for you</h4><p>Choose what feels useful, or leave these suggestions aside.</p><RecommendationCards items={result.recommendations}/></section>}
     {result.transformer && <details className="vader-comparison"><summary>Compare with VADER word-based sentiment <span>{baseline.polarity} · {compound >= 0 ? "+" : ""}{compound.toFixed(3)}</span></summary><p>VADER is a separate word-based estimate. The emotion analysis above remains the main result.</p>{vaderPanel}</details>}
     <footer className="current-analysis-footer"><span>{result.saved ? "Saved to your journal." : "This analysis was not saved."}</span>{result.transformer?.inference_strategy === "full_text_with_clause_evidence" && <p>Mixed analysis checks the full text and strongly supported clauses. Additional emotions show the wording that supports them.</p>}<p>{result.transformer ? "Emotion scores are uncalibrated model outputs. " : ""}This analysis describes language, not your mental health.</p></footer>
   </section>;
@@ -76,7 +80,7 @@ function CurrentAnalysis({ result, submitted }) {
 export default function ReflectionAnalyzer({ onHistoryChange, onSaved, historyVersion = 0 }) {
   const [mode, setMode] = useState("vader");
   const [text, setText] = useState("");
-  const [save, setSave] = useState(true);
+  const [save, setSave] = useState(false);
   const [result, setResult] = useState(null);
   const [submitted, setSubmitted] = useState(null);
   const [history, setHistory] = useState([]);
@@ -90,7 +94,7 @@ export default function ReflectionAnalyzer({ onHistoryChange, onSaved, historyVe
   }, [onHistoryChange]);
   useEffect(() => { refresh().catch(e => setError(e.message)); }, [refresh, historyVersion]);
   useEffect(() => {
-    if (historyVersion > 0) setResult(previous => previous ? { ...previous, saved: false } : previous);
+    if (historyVersion > 0) setResult(previous => previous ? { ...previous, saved: false, recommendations: previous.recommendations?.map(row => ({...row,id:null,feedback_available:false,decision:"pending"})) } : previous);
   }, [historyVersion]);
   useEffect(() => {
     if (mode !== "mixed") return;
@@ -111,20 +115,20 @@ export default function ReflectionAnalyzer({ onHistoryChange, onSaved, historyVe
   };
   const analyze = event => {
     event.preventDefault(); if (!text.trim()) return;
-    perform(() => apiRequest("/emotions/analyze", { method: "POST", body: JSON.stringify({ text, mode, save }) }), { text });
+    perform(() => apiRequest("/analyze", { method: "POST", body: JSON.stringify({ text, mode, save, notice_version: "wellness-v1" }) }), { text });
   };
   const upload = event => {
     const file = event.target.files?.[0]; if (!file) return;
     event.target.value = "";
     if (file.size > 5 * 1024 * 1024) { setError("Choose a document smaller than 5 MB."); return; }
-    const body = new FormData(); body.append("file", file); body.append("mode", mode); body.append("save", String(save));
+    const body = new FormData(); body.append("file", file); body.append("mode", mode); body.append("save", String(save)); body.append("notice_version", "wellness-v1");
     perform(() => apiRequest("/emotions/upload", { method: "POST", body }), { filename: file.name });
   };
   const remove = async () => {
     setBusy(true); setError("");
     try {
       await apiRequest("/emotions/history", { method: "DELETE" });
-      setHistory([]); onHistoryChange?.([]); setResult(previous => previous?.mode === "mixed" ? { ...previous, saved: false } : previous);
+      setHistory([]); onHistoryChange?.([]); setResult(previous => previous?.mode === "mixed" ? { ...previous, saved: false, recommendations: previous.recommendations?.map(row => ({...row,id:null,feedback_available:false,decision:"pending"})) } : previous);
       await onSaved?.();
     } catch (e) { setError(e.message); } finally { setBusy(false); }
   };
@@ -136,6 +140,7 @@ export default function ReflectionAnalyzer({ onHistoryChange, onSaved, historyVe
     <form onSubmit={analyze}>
       <label className="sr-only" htmlFor="journal-text">Your reflection</label><textarea id="journal-text" value={text} disabled={busy} onChange={event => setText(event.target.value)} maxLength={10000} rows={4} required placeholder="Today I felt…"/>
       <div className="analysis-save-choice"><label htmlFor="analysis-history-choice">History</label><select id="analysis-history-choice" value={save ? "save" : "temporary"} disabled={busy} onChange={event => setSave(event.target.value === "save")}><option value="save">Save to my journal</option><option value="temporary">Analyze without saving</option></select></div>
+      <p className="processing-notice">By choosing Analyze, you ask MoodMentor to process this text for sentiment and optional suggestions. Choose “Save to my journal” to store your entry, results and feedback privately in your account. You can delete them later. This is not a diagnosis.</p>
       <div className="composer-actions"><input ref={fileRef} type="file" accept=".txt,.csv,.xlsx,.pdf" onChange={upload} hidden/><button type="button" disabled={busy} onClick={() => fileRef.current?.click()}><Upload size={16}/>Analyze a document</button><div className="analysis-submit-actions"><button type="button" disabled={busy || (!text && !result)} onClick={() => { setText(""); setResult(null); setError(""); }}>Clear</button><button className="dashboard-primary" disabled={busy || !text.trim()}>{busy ? "Analyzing…" : save ? "Analyze & save" : "Analyze text"}<ArrowUpRight size={16}/></button></div></div>
     </form>
     <small>TXT, CSV, XLSX or PDF · up to 5 MB. Saved analyses appear in your journal.</small>

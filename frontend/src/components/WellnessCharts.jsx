@@ -24,12 +24,12 @@ export function SentimentTrend({ history = [] }) {
   </article>;
 }
 
-export function EmotionMix({ report, emotionHistory = [] }) {
-  const [tab, setTab] = useState("sentiment");
+export function EmotionMix({ report, emotionHistory = [], emotionSummary }) {
+  const [tab, setTab] = useState("emotion");
   const sentiment = [{label: "Positive", value: report?.positive_count || 0}, {label: "Neutral", value: report?.neutral_count || 0}, {label: "Negative", value: report?.negative_count || 0}];
   const counts = {};
   emotionHistory.forEach(row => (row.prediction?.transformer?.emotions || []).forEach(item => { counts[item.label] = (counts[item.label] || 0) + 1; }));
-  const ranked = Object.entries(counts).sort((a,b) => b[1] - a[1]);
+  const ranked = emotionSummary ? emotionSummary.distribution.map(item => [item.label, item.count]) : Object.entries(counts).sort((a,b) => b[1] - a[1]);
   const emotions = ranked.slice(0, 7).map(([label,value]) => ({label,value}));
   if (ranked.length > 7) emotions.push({label: "Other", value: ranked.slice(7).reduce((sum,item) => sum + item[1], 0)});
   const data = (tab === "sentiment" ? sentiment : emotions).filter(item => item.value > 0);
@@ -46,7 +46,7 @@ export function EmotionMix({ report, emotionHistory = [] }) {
         </svg>
         <ul className="mix-legend">{data.map((item,i) => <li key={item.label}><span style={{background: COLORS[i % COLORS.length]}}/><span>{item.label}</span><strong>{(item.value / total * 100).toFixed(0)}%</strong></li>)}</ul>
       </>}
-      <p className="mix-note">{tab === "emotion" ? "Share of selected labels in the latest saved emotion analyses. An entry can have several labels." : "Share of journal entries by VADER polarity."}</p>
+      <p className="mix-note">{tab === "emotion" ? "Share of selected labels across all saved mixed analyses. An entry can have several labels." : "Share of journal entries by VADER polarity."}</p>
     </div>
   </article>;
 }

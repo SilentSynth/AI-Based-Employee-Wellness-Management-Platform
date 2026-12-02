@@ -1,0 +1,231 @@
+{
+  "source_files": 167,
+  "checkpoint_sha256": "7af8e4fbb7c0afae6ca1249d0d3acd18c2d18f0e5acc0b93175e7a2955bf3f6f",
+  "components": [
+    {
+      "path": "diagrams/architecture.png",
+      "bytes": 76017,
+      "sha256": "aedd56c107041de92820ef41ad9ad58a87458d53a28efb499de926ee9cd66819"
+    },
+    {
+      "path": "docs/API_REFERENCE.md",
+      "bytes": 5077,
+      "sha256": "d1476644ac085735418410ab04e3b9f4372f3433dd8b44819266fd112863b283"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 2728,
+      "sha256": "a4e6c734b53ea97415a3761dafdce4bb15d375e4f5b27438ac6fb4c20301117e"
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "bytes": 6050,
+      "sha256": "d0db53f27a4e39df1a6d532e793cc0d53fc7c97e4e509a196459cebc05e04916"
+    },
+    {
+      "path": "docs/LIMITATIONS.md",
+      "bytes": 2868,
+      "sha256": "39b9e2596519a7639c66f83fce63be441c2eff4ec96304a1557cc7db1fea7d1b"
+    },
+    {
+      "path": "docs/MILESTONE_1_DOCUMENTATION.md",
+      "bytes": 9204,
+      "sha256": "5aefb1fdc15020559e38909ce5f3b321d484dd39359f25ea9b91fcb06b7c2b5e"
+    },
+    {
+      "path": "docs/MILESTONE_2_DOCUMENTATION.md",
+      "bytes": 9750,
+      "sha256": "0ed7a5e0e402d22908996aa1ba054056bb4096c964ce9bb67af89f920025dd39"
+    },
+    {
+      "path": "docs/MILESTONE_3_DOCUMENTATION.md",
+      "bytes": 11567,
+      "sha256": "a45018e813feae76eec695ef7a777137552b531d18c9996013aa33c13e79173c"
+    },
+    {
+      "path": "docs/MILESTONE_4.md",
+      "bytes": 18753,
+      "sha256": "275b9b6b752a7cd543f0b3bfffde5eca7e71702d1738884c7bcd7e2554eb1fc4"
+    },
+    {
+      "path": "docs/MILESTONE_4_REVIEW.md",
+      "bytes": 2971,
+      "sha256": "5c22647df43455ddbd6ca6eb8c20da3029879765e96e44c3dc1a361e93afd583"
+    },
+    {
+      "path": "documentation/MoodMentor_Milestone_1_Documentation.pdf",
+      "bytes": 217471,
+      "sha256": "4b37bb47cb7bc3d6d3ca6d94750ad61c91221aefc009cbd7d6ac96272edf1c4d"
+    },
+    {
+      "path": "documentation/MoodMentor_Milestone_2_Documentation.pdf",
+      "bytes": 92843,
+      "sha256": "ab607bad19ac074eae62487ae9281d904379add79cec05755a8424a100225d21"
+    },
+    {
+      "path": "documentation/MoodMentor_Milestone_3_Documentation.pdf",
+      "bytes": 84968,
+      "sha256": "0cdd1c6efda9c2eb5ae456d55ef4d041aeae8a3ea2f241c8c3a19ed49c448cc7"
+    },
+    {
+      "path": "evidence/backend-regression.log",
+      "bytes": 21986,
+      "sha256": "7b6d9224d3916b8bc3d8fe31b3acc2082fec5af8b68d7890f8e737150686aaec"
+    },
+    {
+      "path": "evidence/batch-equivalence.json",
+      "bytes": 376,
+      "sha256": "37102eeb34d770646d90365192a479dbb3373f0c2bbac432f0454ff807325679"
+    },
+    {
+      "path": "evidence/benchmark-final-wheel-mixed-500.json",
+      "bytes": 1081,
+      "sha256": "0d53fd3719e6de46c018ecd2a517c8a4ead387f182bc54e9376c833bfc6a5771"
+    },
+    {
+      "path": "evidence/benchmark-mixed-500.json",
+      "bytes": 1085,
+      "sha256": "c735af9f0262f4ec92d2acb461bcfef3c32feafddc8dc57a5f1cc76267d227bc"
+    },
+    {
+      "path": "evidence/benchmark-mixed-b32-500.json",
+      "bytes": 1085,
+      "sha256": "ab3b39b94797933dee52598319c854f4d1af0690c42f944b25723ae7b9384fec"
+    },
+    {
+      "path": "evidence/benchmark-vader-500.json",
+      "bytes": 1038,
+      "sha256": "11df0f5938cb1458c3c565c6912e72a1e870eb35fbda5293654210caa8b3e1ce"
+    },
+    {
+      "path": "evidence/clean-analysis.json",
+      "bytes": 1425,
+      "sha256": "04b5e832b2ce2f688bb1b7c3700eac2fd0ac0ed0ee0268e3cedf245d04a389e1"
+    },
+    {
+      "path": "evidence/clean-doctor.json",
+      "bytes": 184,
+      "sha256": "5879ae7c01accfdb0fab665f3e9bad871232c13db9aeca69189aab2fa56b7dbd"
+    },
+    {
+      "path": "evidence/clean-install-smoke.json",
+      "bytes": 213,
+      "sha256": "905655f00db4d86b16670c56357d83c1fa82120c41dc953982cf4122dd587345"
+    },
+    {
+      "path": "evidence/clean-install.log",
+      "bytes": 5191,
+      "sha256": "f2fd46dd81272e4969546b2cf96dd8fa4c8179f31f106d74c96df344d2b86032"
+    },
+    {
+      "path": "evidence/clean-package-export.pdf",
+      "bytes": 26057,
+      "sha256": "1ebbb8b3a8357f18e652bafdcf29c03d45778a0215b0ce33ad7d0ed5d5bcdd11"
+    },
+    {
+      "path": "evidence/frontend-build.log",
+      "bytes": 1163,
+      "sha256": "99a6e38c11accfe39b89acf417830f9b59a6a281e8c77a4aa13efaaa9be5ab82"
+    },
+    {
+      "path": "evidence/openapi.json",
+      "bytes": 47607,
+      "sha256": "4f3be020d7f9baa7b4fab41f5da49778aab8e8eb26a954f3fa61e3f995e43467"
+    },
+    {
+      "path": "evidence/package-build.log",
+      "bytes": 17556,
+      "sha256": "01f23d07bf6673f58048ca911baec44b9a5f52379b596294c051718c425fd0cb"
+    },
+    {
+      "path": "evidence/postgres-m4-tests.log",
+      "bytes": 1852,
+      "sha256": "7b7e354758d7b1ebf533093d6873570d04092a5317b82b24ea41f2df66543405"
+    },
+    {
+      "path": "evidence/ui-workflow.json",
+      "bytes": 1656,
+      "sha256": "221ff92cccb84cb0e4dbace3059ba79ae67a9984c42d06e85abab47cd9236644"
+    },
+    {
+      "path": "evidence/verification-summary.json",
+      "bytes": 335,
+      "sha256": "0c3899db8427751b002cb822d84cb4627613b371500cfc1b047d67abb09a57db"
+    },
+    {
+      "path": "evidence/wheel-source-equivalence.json",
+      "bytes": 136,
+      "sha256": "36b1dc9541f8c5f7d1c8165680a122c61f9976e9b3dea9b6ccfffb0b86d40199"
+    },
+    {
+      "path": "MoodMentor_DistilBERT_Model.zip",
+      "bytes": 250287758,
+      "sha256": "f477e69baf1b7d428c397bb837f39cdbc77eedd7f1c12c2a70dbbfeebaceb8b6"
+    },
+    {
+      "path": "MoodMentor_Full_Workflow.webm",
+      "bytes": 11419146,
+      "sha256": "bf1b0876ffeee7cb9f5a4205d832b2e471587c8052b123ad70b104d08df24477"
+    },
+    {
+      "path": "MoodMentor_Milestone_4_Documentation.pdf",
+      "bytes": 293986,
+      "sha256": "10142223e980f16b5268b3b2c58a4fa437e4932dfb2f1078b38163501902d16b"
+    },
+    {
+      "path": "MoodMentor_Source.zip",
+      "bytes": 1231712,
+      "sha256": "843ed549ee30adc7d9627b9a2afd361b347b849da7ceda93a6836e93a928680a"
+    },
+    {
+      "path": "packages/moodmentor-1.0.0-py3-none-any.whl",
+      "bytes": 52755,
+      "sha256": "734155dc4bcaa36057f9526b0da269b4b8bd280e9548133647ea322c3b2dd584"
+    },
+    {
+      "path": "packages/moodmentor-1.0.0.tar.gz",
+      "bytes": 44112,
+      "sha256": "7dcb84fb786ba4e03f68b34eff790ba5b3d514b51d9d82944a26e0aa9a2c9b21"
+    },
+    {
+      "path": "samples/MoodMentor_Journal.csv",
+      "bytes": 3137,
+      "sha256": "2a7f271d91aabf2f756584207fd4c66dd4431faf8df461800db8400b4de7deb0"
+    },
+    {
+      "path": "samples/MoodMentor_Journal.pdf",
+      "bytes": 24573,
+      "sha256": "09517e902092730ee0b32575469047bb8bce2bd2c16dba42d4b5df0b7129ddbc"
+    },
+    {
+      "path": "screenshots/journal-filters-mobile.png",
+      "bytes": 16021,
+      "sha256": "6c25626259abc31053dccacd78dac87a634b2362e58e438cf7158fbe97f33632"
+    },
+    {
+      "path": "screenshots/journal-search.png",
+      "bytes": 86530,
+      "sha256": "7c184ef58948c424769ac63d4db09bdcebf0cd9cf1a26bd2664b222eb415eb9e"
+    },
+    {
+      "path": "screenshots/mixed-analysis.png",
+      "bytes": 40468,
+      "sha256": "b26a7f1e8eb57f73cb935920283a7b9ba2d417864b8bfc55792f84fa6e038961"
+    },
+    {
+      "path": "screenshots/overview.png",
+      "bytes": 99786,
+      "sha256": "7c7e85298d653cece547b5d9e43a0d37b09e7f3b4ab8461f9318374f1c1659c1"
+    },
+    {
+      "path": "screenshots/saved-analysis.png",
+      "bytes": 31956,
+      "sha256": "2ef57bf6e50d29a171e631008635948f03dcdafdc28c0d547e2e15b279d4e303"
+    },
+    {
+      "path": "START_HERE.md",
+      "bytes": 1180,
+      "sha256": "111a9b04c86fdc0830f9f7b8dac3f47f866a81595cc3c878b641f9fd080fd35d"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "text": "Synthetic package smoke test: I appreciate the team support.",
+  "mode": "vader",
+  "baseline": {
+    "scores": {
+      "neg": 0.0,
+      "neu": 0.526,
+      "pos": 0.474,
+      "compound": 0.6597
+    },
+    "polarity": "Positive",
+    "summary": "Strongly uplifting and enthusiastic tone."
+  },
+  "transformer": null,
+  "saved": false,
+  "recommendations": [
+    {
+      "id": null,
+      "catalog_key": "notice-progress",
+      "title": "Notice what went well",
+      "body": "Write down one thing you appreciated or accomplished. You can return to it later.",
+      "reason": "Based on a word-based positive sentiment estimate; this does not identify your emotions.",
+      "emotion_tags": [],
+      "decision": "pending",
+      "feedback_available": false,
+      "catalog_version": "curated-v1"
+    },
+    {
+      "id": null,
+      "catalog_key": "small-checkin",
+      "title": "A small personal check-in",
+      "body": "Choose one priority and one thing that would make the rest of your day more manageable.",
+      "reason": "Based on a word-based positive sentiment estimate; this does not identify your emotions.",
+      "emotion_tags": [],
+      "decision": "pending",
+      "feedback_available": false,
+      "catalog_version": "curated-v1"
+    }
+  ],
+  "safety": null,
+  "notice": "Language analysis, not a diagnosis. Suggestions are optional and curated."
+}

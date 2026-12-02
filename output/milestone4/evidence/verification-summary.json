@@ -1,0 +1,18 @@
+[
+  {
+    "check": "backend-regression",
+    "exit_code": 0,
+    "passed": true,
+    "seconds": 136.026,
+    "tests": 124,
+    "log": "backend-regression.log"
+  },
+  {
+    "check": "frontend-build",
+    "exit_code": 0,
+    "passed": true,
+    "seconds": 39.749,
+    "tests": null,
+    "log": "frontend-build.log"
+  }
+]

@@ -8,7 +8,7 @@ def fingerprint(text):
     return hashlib.sha256(" ".join(text.casefold().split()).encode()).hexdigest()
 
 
-def read_rows(path, allowed_labels=None):
+def read_rows(path, allowed_labels=None, allow_empty_labels=False):
     allowed_labels = LABELS if allowed_labels is None else allowed_labels
     rows = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
     if not rows:
@@ -17,7 +17,7 @@ def read_rows(path, allowed_labels=None):
         if not isinstance(row.get("text"), str) or not row["text"].strip():
             raise ValueError("Each record needs nonempty text")
         labels = row.get("labels")
-        if not isinstance(labels, list) or not labels or any(label not in allowed_labels for label in labels):
+        if not isinstance(labels, list) or (not labels and not allow_empty_labels) or any(label not in allowed_labels for label in labels):
             raise ValueError("labels must be a nonempty list of GoEmotions label names")
     return rows
 

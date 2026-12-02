@@ -1,0 +1,8 @@
+include README.md
+include pyproject.toml
+recursive-include backend/moodmentor *.py
+recursive-include backend/app *.py
+prune backend/data
+prune backend/artifacts
+prune backend/reports
+global-exclude __pycache__ *.pyc .env *.db

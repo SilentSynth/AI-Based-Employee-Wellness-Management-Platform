@@ -1,0 +1,14 @@
+{
+  "rows": 32,
+  "batch_sizes": [
+    8,
+    32
+  ],
+  "selected_labels_match": true,
+  "suggestions_match": true,
+  "max_score_difference": 1e-06,
+  "tolerance": 1e-05,
+  "passed": true,
+  "checkpoint_sha256": "7af8e4fbb7c0afae6ca1249d0d3acd18c2d18f0e5acc0b93175e7a2955bf3f6f",
+  "scope": "Software equivalence on synthetic examples, not accuracy evaluation."
+}

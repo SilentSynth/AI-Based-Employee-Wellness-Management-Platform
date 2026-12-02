@@ -49,9 +49,18 @@ def main():
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--revision", default="main", help="Pin the base-model commit for repeat runs")
     p.add_argument("--init-model", help="Continue training an existing local checkpoint with a fresh optimizer")
+    p.add_argument('--freeze-lower-layers',type=int,default=0,help='Freeze embeddings and this many lower DistilBERT layers; requires --init-model')
+    p.add_argument('--cpu-threads',type=int,default=2)
+    p.add_argument('--max-steps',type=int,default=-1,help='Optional bounded training experiment; -1 runs configured epochs')
     args = p.parse_args()
     if min(args.epochs, args.batch_size, args.gradient_accumulation, args.patience) < 1:
         p.error("Epochs, batch size, accumulation and patience must be positive")
+    if not 1 <= args.cpu_threads <= 32 or args.max_steps == 0 or args.max_steps < -1:
+        p.error('CPU threads must be 1–32; max steps must be positive or -1')
+    if args.freeze_lower_layers < 0 or (args.freeze_lower_layers and (not args.init_model or args.architecture!='distilbert')):
+        p.error('Partial encoder continuation requires a local DistilBERT --init-model')
+    if not torch.cuda.is_available():
+        torch.set_num_threads(args.cpu_threads)
     if not 16 <= args.max_length <= 512 or not 0 < args.learning_rate < 1 or not 0 <= args.warmup_ratio < 1:
         p.error("Invalid token limit, learning rate or warmup ratio")
     if args.mixed_precision != "no" and not torch.cuda.is_available():
@@ -66,9 +75,10 @@ def main():
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8")) if (root / "manifest.json").exists() else {}
     if manifest.get("taxonomy", "goemotions28") != args.taxonomy:
         p.error("Prepared data taxonomy differs from --taxonomy")
-    splits = {name: read_rows(root / f"{name}.jsonl", LABELS) for name in ["train", "validation", "test"]}
+    allow_empty=manifest.get('allow_empty_labels',False) is True
+    splits = {name: read_rows(root / f"{name}.jsonl", LABELS,allow_empty_labels=allow_empty) for name in ["train", "validation", "test"]}
     assert_disjoint(splits)
-    weighting = training_positive_weights(splits["train"], LABELS, args.weight_cap, args.weight_power)
+    weighting = training_positive_weights(splits["train"], LABELS, args.weight_cap, args.weight_power,allow_empty_labels=allow_empty)
     base = "google-bert/bert-base-uncased" if args.architecture == "bert" else "distilbert/distilbert-base-uncased"
     source, load_options, parent = base, {"revision": args.revision}, None
     if args.init_model:
@@ -90,19 +100,25 @@ def main():
         return encoded
     datasets = {name: Dataset.from_list(rows).map(encode, batched=True, remove_columns=["text"])
                 for name, rows in splits.items() if name != "test"}
+    if not torch.cuda.is_available():
+        from ml.cpu_finetuning import length_ordered_evaluation
+        datasets['validation']=length_ordered_evaluation(datasets['validation'])
     model = AutoModelForSequenceClassification.from_pretrained(
         source, **load_options, num_labels=len(LABELS), problem_type="multi_label_classification",
         id2label=dict(enumerate(LABELS)), label2id={label: i for i, label in enumerate(LABELS)})
+    from ml.cpu_finetuning import configure_trainable_layers
+    trainable = configure_trainable_layers(model,args.freeze_lower_layers)
     def metrics(pred):
         probs = torch.sigmoid(torch.tensor(pred.predictions)).numpy()
         result = multilabel_metrics(pred.label_ids, probs, LABELS)
         return {key: value for key, value in result.items() if key != "per_class"}
     trainer = BalancedTrainer(model=model, processing_class=tokenizer,
                       positive_weights=weighting["weights"],
-                      data_collator=DataCollatorWithPadding(tokenizer, pad_to_multiple_of=8),
+                      data_collator=DataCollatorWithPadding(tokenizer, pad_to_multiple_of=8 if torch.cuda.is_available() else None),
                       callbacks=[EarlyStoppingCallback(early_stopping_patience=args.patience,
                                                        early_stopping_threshold=0.0005)],
                       args=TrainingArguments(output_dir=str(out / "checkpoints"), num_train_epochs=args.epochs,
+                           max_steps=args.max_steps,
                            per_device_train_batch_size=args.batch_size, per_device_eval_batch_size=args.batch_size,
                            learning_rate=args.learning_rate, weight_decay=0.01, warmup_ratio=args.warmup_ratio,
                            gradient_accumulation_steps=args.gradient_accumulation,
@@ -112,7 +128,7 @@ def main():
                            seed=args.seed, data_seed=args.seed, report_to="none"),
                       train_dataset=datasets["train"], eval_dataset=datasets["validation"], compute_metrics=metrics)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "experiment.json").write_text(json.dumps({"arguments": vars(args), "weighting": weighting,
+    (out / "experiment.json").write_text(json.dumps({"arguments": vars(args), "weighting": weighting, 'trainable':trainable,
         "selection": "Validation macro F1 at threshold 0.5; test not used for model selection"}, indent=2), encoding="utf-8")
     trainer.train()
     trainer.save_model(str(out))
@@ -126,6 +142,8 @@ def main():
                 "warmup_ratio": args.warmup_ratio, "early_stopping_patience": args.patience,
                 "completed_epoch": trainer.state.epoch, "best_validation_metric": trainer.state.best_metric,
                 "mixed_precision": args.mixed_precision,
+                'trainable':trainable, 'max_steps':args.max_steps, 'cpu_threads':args.cpu_threads,
+                'validation_order':'token_length' if not torch.cuda.is_available() else 'original',
                 "preprocessing": "TextPreprocessor.clean_text: NFKC, HTML/control removal, whitespace normalization",
                 "data_hashes": {name: file_hash(root / f"{name}.jsonl") for name in splits},
                 "training_text_hashes": sorted({fingerprint(r["text"]) for r in splits["train"]}),
@@ -136,7 +154,7 @@ def main():
         metadata.update(experiment='encoder-continuation-v1',
                         parent_checkpoint_sha256=file_hash(Path(args.init_model) / 'model.safetensors'),
                         base_revision=parent['base_revision'],
-                        continuation_protocol='All encoder layers trainable; fresh optimizer; unchanged validation/test; original inference extensions disabled')
+                        continuation_protocol=f'{args.freeze_lower_layers} lower layers frozen; fresh optimizer; unchanged validation/test; original inference extensions disabled')
     (out / "milestone2.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     (out / "training_log.json").write_text(json.dumps(trainer.state.log_history, indent=2), encoding="utf-8")
 

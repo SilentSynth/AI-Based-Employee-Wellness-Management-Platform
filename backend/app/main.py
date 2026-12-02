@@ -12,6 +12,10 @@ from app.api.routes_checkin import router as checkin_router
 from app.api.routes_analytics import router as analytics_router
 from app.api.routes_insights import router as insights_router
 from app.api.routes_emotions import router as emotions_router
+from app.api.routes_recommendations import router as recommendations_router
+from app.api.routes_dashboard import router as dashboard_router
+from app.api.routes_journal import router as journal_router
+from app.services.api_metrics import ApiMetricsMiddleware
 from app.nlp.vader_engine import vader_engine
 
 # Configure console logging
@@ -45,18 +49,22 @@ app = FastAPI(
 # CORS configuration – must be added before routers
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=[origin.strip() for origin in settings.CORS_ORIGINS.split(',') if origin.strip()],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 # Register API routers
+app.add_middleware(ApiMetricsMiddleware)
 app.include_router(auth_router, prefix=settings.API_V1_STR)          # /api/v1/auth
 app.include_router(checkin_router, prefix=settings.API_V1_STR)      # /api/v1/checkin
 app.include_router(analytics_router, prefix=settings.API_V1_STR)    # /api/v1/analytics
 app.include_router(insights_router, prefix=settings.API_V1_STR)     # /api/v1/insights
 app.include_router(emotions_router, prefix=settings.API_V1_STR)
+app.include_router(recommendations_router, prefix=settings.API_V1_STR)
+app.include_router(dashboard_router, prefix=settings.API_V1_STR)
+app.include_router(journal_router, prefix=settings.API_V1_STR)
 
 # Global exception handlers
 @app.exception_handler(Exception)
@@ -77,4 +85,4 @@ async def root():
 
 @app.get("/health", response_model=dict)
 async def health():
-    return {"status": "ok"}
+    return {"status": "ok", "instance": settings.INSTANCE_ID}

@@ -1,0 +1,175 @@
+{'eval_loss': 0.6933455467224121, 'eval_macro_precision': 0.16666666666666666, 'eval_macro_recall': 0.3333333333333333, 'eval_macro_f1': 0.2222222222222222, 'eval_subset_accuracy': 0.0, 'eval_micro_f1': 0.4, 'eval_weighted_precision': 0.5, 'eval_weighted_recall': 1.0, 'eval_weighted_f1': 0.6666666666666666, 'eval_brier_score': 0.25009915232658386, 'eval_runtime': 0.3388, 'eval_samples_per_second': 5.903, 'eval_steps_per_second': 2.952, 'epoch': 1.0}
+{'train_runtime': 0.6818, 'train_samples_per_second': 2.933, 'train_steps_per_second': 1.467, 'train_loss': 0.6937365531921387, 'epoch': 1.0}
+{"completed_rows": 1, "duration_seconds": 0.0018, "target_met": false}
+# Frozen test results
+
+| Threshold method | Macro F1 | Weighted F1 | Micro F1 | Macro precision | Macro recall |
+|---|---:|---:|---:|---:|---:|
+| default_0.5 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| global_tuned | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| per_emotion_tuned | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+
+Thresholds were selected using validation only. Do not choose a new threshold or configuration by repeatedly inspecting these test results. Sigmoid scores remain uncalibrated. Rare emotions with fewer than five validation positives retain 0.5 for per-emotion tuning.
+
+C:\Users\hdnay\Desktop\wellnessmanagement\AI-Based-Employee-Wellness-Management-Platform\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_default_inference_is_unchanged (test_clause_evidence.ClauseEvidenceTests.test_default_inference_is_unchanged) ... ok
+test_negation_scope_is_not_split_on_or (test_clause_evidence.ClauseEvidenceTests.test_negation_scope_is_not_split_on_or) ... ok
+test_requires_both_full_context_support_and_strong_clause_evidence (test_clause_evidence.ClauseEvidenceTests.test_requires_both_full_context_support_and_strong_clause_evidence) ... ok
+test_shared_inference_retains_actual_supporting_clause (test_clause_evidence.ClauseEvidenceTests.test_shared_inference_retains_actual_supporting_clause) ... ok
+test_short_fragments_do_not_create_emotion_claims (test_clause_evidence.ClauseEvidenceTests.test_short_fragments_do_not_create_emotion_claims) ... ok
+test_invalid_or_head_only_policies_are_rejected (test_cpu_finetuning.CpuFinetuningTests.test_invalid_or_head_only_policies_are_rejected) ... ok
+test_length_ordering_preserves_all_examples_and_their_labels (test_cpu_finetuning.CpuFinetuningTests.test_length_ordering_preserves_all_examples_and_their_labels) ... C:\Users\hdnay\Desktop\wellnessmanagement\AI-Based-Employee-Wellness-Management-Platform\backend\.venv\Lib\site-packages\pyarrow\compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
+  return options_class(*args, **kwargs)
+ok
+test_only_upper_encoder_and_classifier_update (test_cpu_finetuning.CpuFinetuningTests.test_only_upper_encoder_and_classifier_update) ... ok
+test_capacity_window_percentiles_and_unique_activity (test_dashboard.ApiMetricsTests.test_capacity_window_percentiles_and_unique_activity) ... ok
+test_middleware_normalizes_routes_and_records_errors_without_request_data (test_dashboard.ApiMetricsTests.test_middleware_normalizes_routes_and_records_errors_without_request_data) ... ok
+test_admin_access_is_server_enforced_and_cannot_be_self_registered (test_dashboard.DashboardTests.test_admin_access_is_server_enforced_and_cannot_be_self_registered) ... ok
+test_admin_totals_denominators_and_private_data (test_dashboard.DashboardTests.test_admin_totals_denominators_and_private_data) ... ok
+test_dashboard_includes_all_rows_and_excludes_other_accounts (test_dashboard.DashboardTests.test_dashboard_includes_all_rows_and_excludes_other_accounts) ... ok
+test_empty_admin_rates_are_unknown_not_fabricated_zero (test_dashboard.DashboardTests.test_empty_admin_rates_are_unknown_not_fabricated_zero) ... ok
+test_period_boundaries_zero_filling_and_empty_state (test_dashboard.DashboardTests.test_period_boundaries_zero_filling_and_empty_state) ... ok
+test_offline_continuation_updates_encoder_and_records_parent (test_encoder_continuation.EncoderContinuationTests.test_offline_continuation_updates_encoder_and_records_parent) ... C:\Users\hdnay\Desktop\wellnessmanagement\AI-Based-Employee-Wellness-Management-Platform\backend\.venv\Lib\site-packages\datasets\utils\_dill.py:385: DeprecationWarning: co_lnotab is deprecated, use co_lines instead.
+  obj.co_lnotab,  # for < python 3.10 [not counted in args]
+
+Map:   0%|          | 0/2 [00:00<?, ? examples/s]
+Map: 100%|##########| 2/2 [00:00<00:00, 74.14 examples/s]
+
+Map:   0%|          | 0/2 [00:00<?, ? examples/s]
+Map: 100%|##########| 2/2 [00:00<00:00, 105.33 examples/s]
+C:\Users\hdnay\Desktop\wellnessmanagement\AI-Based-Employee-Wellness-Management-Platform\backend\.venv\Lib\site-packages\pyarrow\compute.py:231: FutureWarning: Specifying null_placement in SortOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
+  return options_class(*args, **kwargs)
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+100%|##########| 1/1 [00:00<00:00,  8.70it/s]
+
+  0%|          | 0/1 [00:00<?, ?it/s][A
+                                             
+
+
+                                     
+[A
+100%|##########| 1/1 [00:00<00:00,  8.70it/s]
+
+100%|##########| 1/1 [00:00<00:00,  3.25it/s][A
+
+                                             [A
+                                             
+
+100%|##########| 1/1 [00:00<00:00,  8.70it/s]
+100%|##########| 1/1 [00:00<00:00,  1.46it/s]
+ok
+test_rejects_missing_invalid_and_duplicate_candidates (test_experiment_selection.SelectionTests.test_rejects_missing_invalid_and_duplicate_candidates) ... ok
+test_rejects_test_scores_and_incomparable_data (test_experiment_selection.SelectionTests.test_rejects_test_scores_and_incomparable_data) ... ok
+test_selects_validation_score_and_keeps_ties_deterministic (test_experiment_selection.SelectionTests.test_selects_validation_score_and_keeps_ties_deterministic) ... ok
+test_invalid_configuration_and_labels_rejected (test_improved_training.WeightTests.test_invalid_configuration_and_labels_rejected) ... ok
+test_multilabel_records_count_each_label_once (test_improved_training.WeightTests.test_multilabel_records_count_each_label_once) ... ok
+test_no_inputs_are_modified (test_improved_training.WeightTests.test_no_inputs_are_modified) ... ok
+test_rare_emotions_receive_bounded_higher_weights (test_improved_training.WeightTests.test_rare_emotions_receive_bounded_higher_weights) ... ok
+test_zero_power_is_unweighted_control (test_improved_training.WeightTests.test_zero_power_is_unweighted_control) ... ok
+test_batches_keep_each_request_in_order_without_caching (test_inference_queue.InferenceQueueTests.test_batches_keep_each_request_in_order_without_caching) ... ok
+test_capacity_rejects_overload_and_only_one_forward_pass_runs (test_inference_queue.InferenceQueueTests.test_capacity_rejects_overload_and_only_one_forward_pass_runs) ... ok
+test_failed_batch_does_not_kill_worker_or_mix_results (test_inference_queue.InferenceQueueTests.test_failed_batch_does_not_kill_worker_or_mix_results) ... ok
+test_idle_worker_releases_input_references (test_inference_queue.InferenceQueueTests.test_idle_worker_releases_input_references) ... ok
+test_numpy_scores_are_json_serializable_and_threshold_is_preserved (test_inference_queue.InferenceQueueTests.test_numpy_scores_are_json_serializable_and_threshold_is_preserved) ... ok
+test_result_count_is_validated (test_inference_queue.InferenceQueueTests.test_result_count_is_validated) ... ok
+test_authentication_required (test_milestone2.ApiTests.test_authentication_required) ... ok
+test_baseline_submission_and_user_scoped_deletion (test_milestone2.ApiTests.test_baseline_submission_and_user_scoped_deletion) ... ok
+test_deleting_journal_also_removes_owned_mixed_results (test_milestone2.ApiTests.test_deleting_journal_also_removes_owned_mixed_results) ... ok
+test_deleting_mixed_results_removes_only_owned_linked_journal_entries (test_milestone2.ApiTests.test_deleting_mixed_results_removes_only_owned_linked_journal_entries) ... ok
+test_document_analysis_respects_mode_and_optional_saving (test_milestone2.ApiTests.test_document_analysis_respects_mode_and_optional_saving) ... ok
+test_input_validation_and_submission_without_checkbox (test_milestone2.ApiTests.test_input_validation_and_submission_without_checkbox) ... ok
+test_login_register_and_profile_contract (test_milestone2.ApiTests.test_login_register_and_profile_contract) ... ok
+test_mixed_analysis_saves_one_journal_entry_and_linked_emotion_result (test_milestone2.ApiTests.test_mixed_analysis_saves_one_journal_entry_and_linked_emotion_result) ... ok
+test_model_unavailable_returns_baseline_without_saving (test_milestone2.ApiTests.test_model_unavailable_returns_baseline_without_saving) ... ok
+test_opt_out_does_not_persist (test_milestone2.ApiTests.test_opt_out_does_not_persist) ... ok
+test_save_history_and_delete_are_user_scoped (test_milestone2.ApiTests.test_save_history_and_delete_are_user_scoped) ... ok
+test_status_recovery_contract (test_milestone2.ApiTests.test_status_recovery_contract) ... ok
+test_status_reports_six_category_model (test_milestone2.ApiTests.test_status_reports_six_category_model) ... ok
+test_vader_only_returns_current_result_without_loading_model (test_milestone2.ApiTests.test_vader_only_returns_current_result_without_loading_model) ... ok
+test_all_28_labels_and_empty_predictions (test_milestone2.EvaluationTests.test_all_28_labels_and_empty_predictions) ... ok
+test_dataset_schema_rejects_unknown_labels (test_milestone2.EvaluationTests.test_dataset_schema_rejects_unknown_labels) ... ok
+test_isear_projection_is_explicit (test_milestone2.EvaluationTests.test_isear_projection_is_explicit) ... ok
+test_normalized_leakage_rejected (test_milestone2.EvaluationTests.test_normalized_leakage_rejected) ... ok
+test_rare_class_failure_is_visible_in_macro_f1 (test_milestone2.EvaluationTests.test_rare_class_failure_is_visible_in_macro_f1) ... ok
+test_semeval_preparation_excludes_neutral (test_milestone2.EvaluationTests.test_semeval_preparation_excludes_neutral) ... ok
+test_unrun_benchmarks_are_pending (test_milestone2.EvaluationTests.test_unrun_benchmarks_are_pending) ... ok
+test_account_deletion_removes_all_owned_data_and_revokes_tokens (test_milestone3.Milestone3Tests.test_account_deletion_removes_all_owned_data_and_revokes_tokens) ... ok
+test_account_deletion_requires_authentication_and_correct_password (test_milestone3.Milestone3Tests.test_account_deletion_requires_authentication_and_correct_password) ... ok
+test_account_deletion_rolls_back_when_cleanup_fails (test_milestone3.Milestone3Tests.test_account_deletion_rolls_back_when_cleanup_fails) ... ok
+test_delete_all_history_removes_linked_data_and_preserves_other_user (test_milestone3.Milestone3Tests.test_delete_all_history_removes_linked_data_and_preserves_other_user) ... ok
+test_delete_mixed_history_preserves_unrelated_vader_journal (test_milestone3.Milestone3Tests.test_delete_mixed_history_preserves_unrelated_vader_journal) ... ok
+test_feedback_is_idempotent_changes_are_audited_and_denominator_is_unique (test_milestone3.Milestone3Tests.test_feedback_is_idempotent_changes_are_audited_and_denominator_is_unique) ... ok
+test_history_deletion_removes_comments_only_for_owner (test_milestone3.Milestone3Tests.test_history_deletion_removes_comments_only_for_owner) ... ok
+test_inference_overload_is_retryable_and_never_saves_partial_results (test_milestone3.Milestone3Tests.test_inference_overload_is_retryable_and_never_saves_partial_results) ... ok
+test_journal_detail_does_not_match_identical_text_or_invent_emotions (test_milestone3.Milestone3Tests.test_journal_detail_does_not_match_identical_text_or_invent_emotions) ... ok
+test_journal_detail_returns_saved_analysis_and_feedback_only_for_owner (test_milestone3.Milestone3Tests.test_journal_detail_returns_saved_analysis_and_feedback_only_for_owner) ... ok
+test_optimism_model_labels_and_suggestions_persist (test_milestone3.Milestone3Tests.test_optimism_model_labels_and_suggestions_persist) ... ok
+test_owner_scope_for_recommendations_feedback_history_and_analytics (test_milestone3.Milestone3Tests.test_owner_scope_for_recommendations_feedback_history_and_analytics) ... ok
+test_repeat_generation_keeps_existing_decisions (test_milestone3.Milestone3Tests.test_repeat_generation_keeps_existing_decisions) ... ok
+test_saved_document_returns_recommendations_and_receipt (test_milestone3.Milestone3Tests.test_saved_document_returns_recommendations_and_receipt) ... ok
+test_saved_mixed_flow_and_notice_receipt (test_milestone3.Milestone3Tests.test_saved_mixed_flow_and_notice_receipt) ... ok
+test_temporary_analysis_and_preview_do_not_persist_any_records (test_milestone3.Milestone3Tests.test_temporary_analysis_and_preview_do_not_persist_any_records) ... ok
+test_unselect_feedback_restores_pending_and_updates_history_and_analytics (test_milestone3.Milestone3Tests.test_unselect_feedback_restores_pending_and_updates_history_and_analytics) ... ok
+test_urgent_wording_keeps_human_support_available_when_model_fails (test_milestone3.Milestone3Tests.test_urgent_wording_keeps_human_support_available_when_model_fails) ... ok
+test_validation_authentication_and_oauth_docs_token (test_milestone3.Milestone3Tests.test_validation_authentication_and_oauth_docs_token) ... ok
+test_written_feedback_save_edit_clear_and_decision_are_independent (test_milestone3.Milestone3Tests.test_written_feedback_save_edit_clear_and_decision_are_independent) ... ok
+test_written_feedback_validation_and_owner_isolation (test_milestone3.Milestone3Tests.test_written_feedback_validation_and_owner_isolation) ... ok
+test_combined_filters_literal_search_and_utc_dates (test_milestone4.JournalSearchExportTests.test_combined_filters_literal_search_and_utc_dates) ... ok
+test_csv_export_matches_filters_preserves_feedback_and_blocks_formulas (test_milestone4.JournalSearchExportTests.test_csv_export_matches_filters_preserves_feedback_and_blocks_formulas) ... ok
+test_oversized_export_is_rejected_instead_of_silently_truncated (test_milestone4.JournalSearchExportTests.test_oversized_export_is_rejected_instead_of_silently_truncated) ... ok
+test_pagination_validation_and_isolation (test_milestone4.JournalSearchExportTests.test_pagination_validation_and_isolation) ... ok
+test_pdf_export_contains_original_saved_results_and_empty_export (test_milestone4.JournalSearchExportTests.test_pdf_export_contains_original_saved_results_and_empty_export) ... ok
+test_csv_jsonl_batch_and_cli_output (test_milestone4.PackagePipelineTests.test_csv_jsonl_batch_and_cli_output) ... ok
+test_no_silent_mixed_fallback_or_invalid_dataset_success (test_milestone4.PackagePipelineTests.test_no_silent_mixed_fallback_or_invalid_dataset_success) ... ok
+test_real_vader_input_to_optional_recommendations_without_database (test_milestone4.PackagePipelineTests.test_real_vader_input_to_optional_recommendations_without_database) ... ok
+test_comparison_rejects_reordered_or_different_test_data (test_refit_heads.HeadSelectionTests.test_comparison_rejects_reordered_or_different_test_data) ... ok
+test_keeps_original_when_candidates_do_not_improve (test_refit_heads.HeadSelectionTests.test_keeps_original_when_candidates_do_not_improve) ... ok
+test_minimum_gain_can_reject_marginal_validation_changes (test_refit_heads.HeadSelectionTests.test_minimum_gain_can_reject_marginal_validation_changes) ... ok
+test_selects_improvement_and_preserves_two_simultaneous_emotions (test_refit_heads.HeadSelectionTests.test_selects_improvement_and_preserves_two_simultaneous_emotions) ... ok
+test_threshold_bias_export_preserves_decisions (test_refit_heads.HeadSelectionTests.test_threshold_bias_export_preserves_decisions) ... ok
+test_checkpoint_hash_includes_sidecar_and_preserves_legacy_identity (test_residual_head.ResidualArtifactTests.test_checkpoint_hash_includes_sidecar_and_preserves_legacy_identity) ... ok
+test_clause_policy_changes_cache_identity_without_changing_weights (test_residual_head.ResidualArtifactTests.test_clause_policy_changes_cache_identity_without_changing_weights) ... ok
+test_joy_adapter_rejected (test_residual_head.ResidualArtifactTests.test_joy_adapter_rejected) ... ok
+test_legacy_model_needs_no_sidecar (test_residual_head.ResidualArtifactTests.test_legacy_model_needs_no_sidecar) ... ok
+test_local_roundtrip_modifies_only_requested_output (test_residual_head.ResidualArtifactTests.test_local_roundtrip_modifies_only_requested_output) ... ok
+test_multilabel_examples_are_retained_without_collapsing_to_one_class (test_semeval_ec.SemEvalProjectionTests.test_multilabel_examples_are_retained_without_collapsing_to_one_class) ... ok
+test_nonbinary_flags_are_rejected (test_semeval_ec.SemEvalProjectionTests.test_nonbinary_flags_are_rejected) ... ok
+test_official_memberships_and_duplicate_priority (test_semeval_ec.SemEvalProjectionTests.test_official_memberships_and_duplicate_priority) ... ok
+test_other_emotions_are_never_converted_to_neutral (test_semeval_ec.SemEvalProjectionTests.test_other_emotions_are_never_converted_to_neutral) ... ok
+test_bias_threshold_folding_preserves_multilabel_decisions (test_semeval_trial.SemEvalTrialTests.test_bias_threshold_folding_preserves_multilabel_decisions) ... ok
+test_candidate_selection_requires_fixed_validation_gain (test_semeval_trial.SemEvalTrialTests.test_candidate_selection_requires_fixed_validation_gain) ... ok
+test_new_validation_metrics_do_not_inherit_parent_benchmark_claims (test_semeval_trial.SemEvalTrialTests.test_new_validation_metrics_do_not_inherit_parent_benchmark_claims) ... ok
+test_transfer_rejects_parent_training_and_selection_overlap (test_semeval_trial.SemEvalTrialTests.test_transfer_rejects_parent_training_and_selection_overlap) ... ok
+test_head_metadata_keeps_parent_training_settings_separate (test_sixth_emotion.SixthEmotionTests.test_head_metadata_keeps_parent_training_settings_separate) ... ok
+test_native_taxonomies_do_not_mutate_legacy_neutral_model (test_sixth_emotion.SixthEmotionTests.test_native_taxonomies_do_not_mutate_legacy_neutral_model) ... ok
+test_negative_only_examples_require_explicit_opt_in (test_sixth_emotion.SixthEmotionTests.test_negative_only_examples_require_explicit_opt_in) ... ok
+test_negative_only_training_examples_count_towards_weighting_when_declared (test_sixth_emotion.SixthEmotionTests.test_negative_only_training_examples_count_towards_weighting_when_declared) ... ok
+test_selection_uses_validation_score_and_eligibility (test_sixth_emotion.SixthEmotionTests.test_selection_uses_validation_score_and_eligibility) ... ok
+test_excluded_emotions_are_never_changed_to_neutral (test_taxonomy.TaxonomyTests.test_excluded_emotions_are_never_changed_to_neutral) ... ok
+test_mapping_covers_each_original_label_once (test_taxonomy.TaxonomyTests.test_mapping_covers_each_original_label_once) ... ok
+test_mixed_labels_are_retained_and_collapsed (test_taxonomy.TaxonomyTests.test_mixed_labels_are_retained_and_collapsed) ... ok
+test_original_model_metadata_remains_supported (test_taxonomy.TaxonomyTests.test_original_model_metadata_remains_supported) ... ok
+test_preparation_records_exclusions_and_preserves_splits (test_taxonomy.TaxonomyTests.test_preparation_records_exclusions_and_preserves_splits) ... ok
+test_six_category_loader_rejects_unmapped_labels (test_taxonomy.TaxonomyTests.test_six_category_loader_rejects_unmapped_labels) ... ok
+test_cache_rejects_incorrect_split (test_thresholds.ThresholdTests.test_cache_rejects_incorrect_split) ... ok
+test_checkpoint_mismatch_and_overlap_are_rejected (test_thresholds.ThresholdTests.test_checkpoint_mismatch_and_overlap_are_rejected) ... ok
+test_end_to_end_threshold_reports (test_thresholds.ThresholdTests.test_end_to_end_threshold_reports) ... ok
+test_invalid_threshold_candidates_are_rejected (test_thresholds.ThresholdTests.test_invalid_threshold_candidates_are_rejected) ... ok
+test_rare_labels_and_ties_retain_half (test_thresholds.ThresholdTests.test_rare_labels_and_ties_retain_half) ... ok
+test_test_data_cannot_be_used_to_tune (test_thresholds.ThresholdTests.test_test_data_cannot_be_used_to_tune) ... ok
+test_validation_search_improves_known_underconfident_predictions (test_thresholds.ThresholdTests.test_validation_search_improves_known_underconfident_predictions) ... ok
+test_weighted_f1_matches_support_weighted_per_class_f1 (test_thresholds.ThresholdTests.test_weighted_f1_matches_support_weighted_per_class_f1) ... ok
+test_blind_reviews_and_consensus_leave_holdouts_identical (test_training_review.ReviewTests.test_blind_reviews_and_consensus_leave_holdouts_identical) ... ok
+test_changed_source_and_same_reviewer_are_rejected (test_training_review.ReviewTests.test_changed_source_and_same_reviewer_are_rejected) ... ok
+test_label_parser_preserves_multilabel_and_uncertainty (test_training_review.ReviewTests.test_label_parser_preserves_multilabel_and_uncertainty) ... ok
+test_unreviewed_and_disagreeing_labels_do_not_trigger_training (test_training_review.ReviewTests.test_unreviewed_and_disagreeing_labels_do_not_trigger_training) ... ok
+test_audit_exports_blank_human_review_and_does_not_modify_data (test_validation_audit.AuditTests.test_audit_exports_blank_human_review_and_does_not_modify_data) ... ok
+test_neutral_suppression_preserves_multiple_emotions_and_input (test_validation_audit.AuditTests.test_neutral_suppression_preserves_multiple_emotions_and_input) ... ok
+test_test_cache_and_changed_text_are_rejected (test_validation_audit.AuditTests.test_test_cache_and_changed_text_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 124 tests in 32.183s
+
+OK

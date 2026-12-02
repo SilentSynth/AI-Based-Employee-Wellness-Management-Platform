@@ -80,16 +80,16 @@ export default function Navbar() {
 
         {/* Navigation links */}
         <nav style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
-          <Link href="/#features" id="nav-features" style={{ color: "var(--text-muted)", fontSize: "0.92rem", fontWeight: 500, transition: "color 0.2s" }}>
+          <Link href="/#features" id="nav-features" className="site-nav-link">
             Features
           </Link>
-          <Link href="/#how-it-works" id="nav-how-it-works" style={{ color: "var(--text-muted)", fontSize: "0.92rem", fontWeight: 500, transition: "color 0.2s" }}>
+          <Link href="/#how-it-works" id="nav-how-it-works" className="site-nav-link">
             How it Works
           </Link>
-          <Link href="/#privacy" id="nav-privacy" style={{ color: "var(--text-muted)", fontSize: "0.92rem", fontWeight: 500, transition: "color 0.2s" }}>
+          <Link href="/#privacy" id="nav-privacy" className="site-nav-link">
             Privacy
           </Link>
-          <Link href="/dashboard" id="nav-dashboard" style={{ color: "var(--text-muted)", fontSize: "0.92rem", fontWeight: 500, transition: "color 0.2s" }}>
+          <Link href="/dashboard" id="nav-dashboard" className="site-nav-link">
             Dashboard
           </Link>
 
