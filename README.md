@@ -74,8 +74,6 @@ Open `http://localhost:3000`; API docs are at `http://localhost:8000/docs`. Deve
 
 Run `python -m unittest discover -s tests -v` from `backend` after installing the test/training dependencies. Run `npm run build` from `frontend`. `tools/run_m4_checks.py` captures both checks; `backend/tools/verify_milestone4_local.py` verifies PostgreSQL in its own disposable database and provides an isolated demo API. The CI workflow includes package/API contracts and frontend building.
 
-Read the actual test counts and timings in `output/milestone4/evidence/`. The successful local 500-entry mixed CLI benchmark used batch 32; the initial batch-8 miss is retained. Batch throughput is not HTTP p95. Current emotion macro F1 is a previously measured descriptive 74.10% on the separately defined six-emotion task, not 85%. Details and scope are in the final guide.
-
 ## Privacy and limitations
 
 Analysis is user-initiated; temporary results are not stored. Saved records are owner-scoped database text, not application-level encrypted/anonymized fields. Admin views are aggregate only. Private filtered exports include saved feedback and should be managed as account data. Deletion removes live records; backups and previously downloaded files need separate retention. Outputs are uncertain language estimates, not diagnosis or emergency monitoring. Suggestions are curated; stored feedback does not automatically train or personalize the model. See the limitation register before deployment.
